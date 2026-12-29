@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { TrashIcon } from "@/components/ActionIcons";
 
 type Phase = "progress" | "complete";
 
@@ -179,13 +180,15 @@ export function WorkWithSubsForm({
                 Complete
               </label>
               <button
-                className="btn btn-danger"
+                className="btn btn-danger btn-icon"
                 type="button"
+                aria-label="Hapus"
+                title="Hapus"
                 onClick={() =>
                   setRows((current) => current.filter((item) => item.key !== row.key))
                 }
               >
-                Hapus
+                <TrashIcon />
               </button>
             </div>
             {row.state === "progress" ? (

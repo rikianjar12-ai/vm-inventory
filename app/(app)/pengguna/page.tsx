@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PencilIcon, TrashIcon } from "@/components/ActionIcons";
 import {
   createUserAction,
   deleteUserAction,
@@ -98,10 +99,12 @@ export default async function PenggunaPage({
                     <td>
                       <div className="user-actions">
                         <Link
-                          className="btn btn-ghost"
+                          className="btn btn-ghost btn-icon"
                           href={`/pengguna/edit/${user.id}`}
+                          aria-label="Edit"
+                          title="Edit"
                         >
-                          Edit
+                          <PencilIcon />
                         </Link>
                         <form action={reset} className="reset-pass-form">
                           <input type="hidden" name="user_id" value={user.id} />
@@ -121,8 +124,13 @@ export default async function PenggunaPage({
                           <span className="muted-note">Akun ini</span>
                         ) : (
                           <form action={remove}>
-                            <button className="btn btn-danger" type="submit">
-                              Hapus
+                            <button
+                              className="btn btn-danger btn-icon"
+                              type="submit"
+                              aria-label="Hapus"
+                              title="Hapus"
+                            >
+                              <TrashIcon />
                             </button>
                           </form>
                         )}

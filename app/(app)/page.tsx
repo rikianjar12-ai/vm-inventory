@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { listColumns, listVms } from "@/lib/db";
 import { getCurrentUser } from "@/lib/auth";
+import { PencilIcon, TrashIcon } from "@/components/ActionIcons";
 import { ExportMenu } from "@/components/ExportMenu";
 import {
   groupedSections,
@@ -79,9 +80,7 @@ export default async function HomePage({
     <>
       <div className="hero">
         <div>
-          <h2>
-            Dashboard <span className="accent">Inventory</span>
-          </h2>
+          <h2>Inventory VM</h2>
           <p>
             {isAdmin
               ? "Kelola status, spesifikasi, dan versi aplikasi pada setiap VM."
@@ -115,7 +114,7 @@ export default async function HomePage({
           href={filterHref("")}
           aria-current={!statusFilter ? "page" : undefined}
         >
-          <span>Total VM</span>
+          <span>1. Total VM</span>
           <strong>{stats.total}</strong>
         </Link>
         <Link
@@ -123,7 +122,7 @@ export default async function HomePage({
           href={filterHref("UP")}
           aria-current={statusFilter === "UP" ? "page" : undefined}
         >
-          <span>UP</span>
+          <span>2. UP</span>
           <strong>{stats.up}</strong>
         </Link>
         <Link
@@ -131,7 +130,7 @@ export default async function HomePage({
           href={filterHref("DOWN")}
           aria-current={statusFilter === "DOWN" ? "page" : undefined}
         >
-          <span>DOWN</span>
+          <span>3. DOWN</span>
           <strong>{stats.down}</strong>
         </Link>
         <Link
@@ -139,7 +138,7 @@ export default async function HomePage({
           href={filterHref("MAINTENANCE")}
           aria-current={statusFilter === "MAINTENANCE" ? "page" : undefined}
         >
-          <span>Maintenance</span>
+          <span>4. Maintenance</span>
           <strong>{stats.maintenance}</strong>
         </Link>
       </div>
@@ -174,7 +173,14 @@ export default async function HomePage({
         </span>
       </form>
 
-      <div className="table-wrap">
+      <section className="table-panel">
+        <div className="table-caption">
+          <strong>Daftar virtual machine</strong>
+          <span>
+            {filtered.length} dari {rows.length} VM
+          </span>
+        </div>
+        <div className="table-wrap">
         {emptyAll ? (
           <div className="empty">
             <strong>Belum ada virtual machine.</strong>
@@ -261,11 +267,21 @@ export default async function HomePage({
                   {isAdmin ? (
                     <td className="col-aksi">
                       <div className="actions">
-                        <Link className="btn btn-ghost" href={`/edit/${vm.id}`}>
-                          Edit
+                        <Link
+                          className="btn btn-ghost btn-icon"
+                          href={`/edit/${vm.id}`}
+                          aria-label="Edit"
+                          title="Edit"
+                        >
+                          <PencilIcon />
                         </Link>
-                        <Link className="btn btn-danger" href={`/hapus/${vm.id}`}>
-                          Hapus
+                        <Link
+                          className="btn btn-danger btn-icon"
+                          href={`/hapus/${vm.id}`}
+                          aria-label="Hapus"
+                          title="Hapus"
+                        >
+                          <TrashIcon />
                         </Link>
                       </div>
                     </td>
@@ -275,7 +291,8 @@ export default async function HomePage({
             </tbody>
           </table>
         )}
-      </div>
+        </div>
+      </section>
     </>
   );
 }

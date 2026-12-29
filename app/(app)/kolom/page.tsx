@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PencilIcon, TrashIcon } from "@/components/ActionIcons";
 import { createColumnAction } from "@/lib/actions";
 import { requireAdmin } from "@/lib/auth";
 import { listColumns } from "@/lib/db";
@@ -82,17 +83,21 @@ export default async function KolomPage({
                       <td>
                         <div className="user-actions">
                           <Link
-                            className="btn btn-ghost"
+                            className="btn btn-ghost btn-icon"
                             href={`/kolom/edit/${col.id}`}
+                            aria-label="Edit"
+                            title="Edit"
                           >
-                            Edit
+                            <PencilIcon />
                           </Link>
                           {locked ? null : (
                             <Link
-                              className="btn btn-danger"
+                              className="btn btn-danger btn-icon"
                               href={`/kolom/hapus/${col.id}`}
+                              aria-label="Hapus"
+                              title="Hapus"
                             >
-                              Hapus
+                              <TrashIcon />
                             </Link>
                           )}
                         </div>

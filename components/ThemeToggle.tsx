@@ -11,7 +11,7 @@ function readTheme(): "dark" | "light" {
   } catch {
     /* ignore */
   }
-  return "dark";
+  return "light";
 }
 
 function applyTheme(theme: "dark" | "light") {
@@ -24,7 +24,7 @@ function applyTheme(theme: "dark" | "light") {
 }
 
 export function ThemeToggle() {
-  const [theme, setTheme] = useState<"dark" | "light">("dark");
+  const [theme, setTheme] = useState<"dark" | "light">("light");
 
   useEffect(() => {
     const current = readTheme();
