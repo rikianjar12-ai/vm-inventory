@@ -1,0 +1,1823 @@
+{
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": {
+          "type": "grafana",
+          "uid": "-- Grafana --"
+        },
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 1,
+  "id": 14,
+  "links": [
+    {
+      "asDropdown": false,
+      "icon": "dashboard",
+      "includeVars": false,
+      "keepTime": true,
+      "tags": [],
+      "targetBlank": false,
+      "title": "Overview",
+      "tooltip": "Ringkasan kesehatan seluruh infrastruktur",
+      "type": "link",
+      "url": "/d/lrt-infra-overview"
+    },
+    {
+      "asDropdown": false,
+      "icon": "dashboard",
+      "includeVars": false,
+      "keepTime": true,
+      "tags": [],
+      "targetBlank": false,
+      "title": "Detail Server",
+      "tooltip": "Metrik mendalam per server (CPU, RAM, Disk, Network, Service, Log)",
+      "type": "link",
+      "url": "/d/lrt-infra-detail-server"
+    },
+    {
+      "asDropdown": false,
+      "icon": "dashboard",
+      "includeVars": false,
+      "keepTime": true,
+      "tags": [],
+      "targetBlank": false,
+      "title": "Jaringan",
+      "tooltip": "Probe HTTP/TCP, latensi, dan kesehatan jaringan",
+      "type": "link",
+      "url": "/d/lrt-infra-jaringan"
+    },
+    {
+      "asDropdown": false,
+      "icon": "bolt",
+      "includeVars": false,
+      "keepTime": true,
+      "tags": [],
+      "targetBlank": false,
+      "title": "Insiden & Alert",
+      "tooltip": "Alert aktif, server DOWN, dan service mati",
+      "type": "link",
+      "url": "/d/lrt-infra-insiden-alert"
+    },
+    {
+      "asDropdown": false,
+      "icon": "doc",
+      "includeVars": false,
+      "keepTime": true,
+      "tags": [],
+      "targetBlank": false,
+      "title": "Log Server",
+      "tooltip": "Eksplorasi log syslog, auth/SSH, dan systemd via Loki",
+      "type": "link",
+      "url": "/d/lrt-infra-log-server"
+    }
+  ],
+  "panels": [
+    {
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      },
+      "id": 100,
+      "panels": [],
+      "title": "KPI Insiden Aktif",
+      "type": "row",
+      "options": {}
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "description": "Jumlah alert Prometheus berstatus firing dengan severity critical.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 1
+              }
+            ]
+          },
+          "unit": "short",
+          "displayName": "Critical"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 0,
+        "y": 1
+      },
+      "id": 1,
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "percentChangeColorMode": "standard",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "textMode": "value",
+        "wideLayout": true
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "count(ALERTS{alertstate=\"firing\", severity=\"critical\", server_id=~\"$server\", name!~\"sentinel-agent.*|sentinelone.*|sentinel.*|snapd(\\\\.service|\\\\..*)|anacron\\\\.service|apt-daily.*|unattended-upgrades\\\\.service|packagekit\\\\.service|fwupd\\\\.service|run-r.*\"}) or vector(0)",
+          "instant": true,
+          "legendFormat": "Critical",
+          "refId": "A"
+        }
+      ],
+      "title": "Alert Critical Firing",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "description": "Jumlah alert Prometheus berstatus firing dengan severity warning.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "yellow",
+                "value": 1
+              }
+            ]
+          },
+          "unit": "short",
+          "displayName": "Warning"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 4,
+        "y": 1
+      },
+      "id": 2,
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "percentChangeColorMode": "standard",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "textMode": "value",
+        "wideLayout": true
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "count(ALERTS{alertstate=\"firing\", severity=\"warning\", server_id=~\"$server\", name!~\"sentinel-agent.*|sentinelone.*|sentinel.*|snapd(\\\\.service|\\\\..*)|anacron\\\\.service|apt-daily.*|unattended-upgrades\\\\.service|packagekit\\\\.service|fwupd\\\\.service|run-r.*\"}) or vector(0)",
+          "instant": true,
+          "legendFormat": "Warning",
+          "refId": "A"
+        }
+      ],
+      "title": "Alert Warning Firing",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "description": "Server yang sempat online dalam 2 hari terakhir, tetapi sekarang offline.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 1
+              }
+            ]
+          },
+          "unit": "short",
+          "displayName": "Server Offline"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 8,
+        "y": 1
+      },
+      "id": 3,
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "percentChangeColorMode": "standard",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "textMode": "value",
+        "wideLayout": true
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "count((up{job=~\"node|windows\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"} == 0) and (max_over_time(up{job=~\"node|windows\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}[2d]) == 1)) or vector(0)",
+          "instant": true,
+          "legendFormat": "Offline",
+          "refId": "A"
+        }
+      ],
+      "title": "Server Offline",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "description": "Jumlah service sticky Linux yang sedang tidak aktif.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 1
+              }
+            ]
+          },
+          "unit": "short",
+          "displayName": "Mati"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 12,
+        "y": 1
+      },
+      "id": 4,
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "percentChangeColorMode": "standard",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "textMode": "value",
+        "wideLayout": true
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "count(max by (server_id, name) ((lrt_service_expected{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\", name!~\"sentinel-agent.*|sentinelone.*|sentinel.*|snapd(\\\\.service|\\\\..*)|anacron\\\\.service|apt-daily.*|unattended-upgrades\\\\.service|packagekit\\\\.service|fwupd\\\\.service|run-r.*\"} == 1) and on(server_id, name) (lrt_service_up{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\", name!~\"sentinel-agent.*|sentinelone.*|sentinel.*|snapd(\\\\.service|\\\\..*)|anacron\\\\.service|apt-daily.*|unattended-upgrades\\\\.service|packagekit\\\\.service|fwupd\\\\.service|run-r.*\"} == 0))) or vector(0)",
+          "instant": true,
+          "legendFormat": "Mati",
+          "refId": "A"
+        }
+      ],
+      "title": "Service Mati (Linux)",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "description": "Jumlah endpoint Blackbox HTTP & TCP yang gagal merespons.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 1
+              }
+            ]
+          },
+          "unit": "short",
+          "displayName": "Probe Gagal"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 16,
+        "y": 1
+      },
+      "id": 5,
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "percentChangeColorMode": "standard",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "textMode": "value",
+        "wideLayout": true
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "count(probe_success{job=\"blackbox-http\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"} == 0 or probe_success{job=\"blackbox-tcp\", server_id=~\"$server\"} == 0) or vector(0)",
+          "instant": true,
+          "legendFormat": "Probe Gagal",
+          "refId": "A"
+        }
+      ],
+      "title": "Probe HTTP/TCP Gagal",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "description": "Gabungan jumlah proses Zombie (dengan fallback) dan proses D-State (uninterruptible I/O sleep) Linux.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "yellow",
+                "value": 1
+              },
+              {
+                "color": "red",
+                "value": 10
+              }
+            ]
+          },
+          "unit": "short",
+          "displayName": "Zombie+D"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 20,
+        "y": 1
+      },
+      "id": 6,
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "percentChangeColorMode": "standard",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "textMode": "value",
+        "wideLayout": true
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "((sum(sum by (server_id) (namedprocess_namegroup_zombie_count{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}) or sum by (server_id) (namedprocess_namegroup_states{state=\"Zombie\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}) or sum by (server_id) (node_processes_state{state=\"Z\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"})) or vector(0)) + (sum(node_processes_state{state=\"D\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}) or vector(0)))",
+          "instant": true,
+          "legendFormat": "Zombie+D",
+          "refId": "A"
+        }
+      ],
+      "title": "Proses Zombie / D-State (Linux)",
+      "type": "stat"
+    },
+    {
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 5
+      },
+      "id": 101,
+      "panels": [],
+      "title": "Daftar Insiden Aktif Siap Klik",
+      "type": "row",
+      "options": {}
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "description": "Daftar seluruh alert Prometheus yang sedang firing. Klik server untuk membuka Detail Server atau Log Server.",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "filterable": true,
+            "inspect": false
+          },
+          "noValue": "Tidak ada alert firing"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Severity"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Severity"
+              },
+              {
+                "id": "custom.width",
+                "value": 95
+              },
+              {
+                "id": "custom.align",
+                "value": "center"
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "mode": "basic",
+                  "type": "color-background"
+                }
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "options": {
+                      "critical": {
+                        "color": "red",
+                        "index": 0,
+                        "text": "CRITICAL"
+                      },
+                      "info": {
+                        "color": "blue",
+                        "index": 2,
+                        "text": "INFO"
+                      },
+                      "warning": {
+                        "color": "orange",
+                        "index": 1,
+                        "text": "WARNING"
+                      }
+                    },
+                    "type": "value"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Alert"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Alert"
+              },
+              {
+                "id": "custom.width",
+                "value": 170
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Server"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Server"
+              },
+              {
+                "id": "custom.width",
+                "value": 320
+              },
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "targetBlank": false,
+                    "title": "Buka Detail Server",
+                    "url": "/d/lrt-infra-detail-server?var-server=${__data.fields.server_id}&${__url_time_range}"
+                  },
+                  {
+                    "targetBlank": false,
+                    "title": "Buka Log Server (Loki)",
+                    "url": "/d/lrt-infra-log-server?var-server=${__data.fields.server_id}&${__url_time_range}"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Unit"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Unit Service"
+              },
+              {
+                "id": "noValue",
+                "value": "-"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Server"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 320
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Aplikasi"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 180
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "application"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 180
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 10,
+        "w": 14,
+        "x": 0,
+        "y": 6
+      },
+      "id": 7,
+      "options": {
+        "cellHeight": "sm",
+        "footer": {
+          "countRows": false,
+          "enablePagination": true,
+          "fields": "",
+          "reducer": [
+            "sum"
+          ],
+          "show": false
+        },
+        "showHeader": true,
+        "sortBy": [
+          {
+            "desc": false,
+            "displayName": "Severity"
+          }
+        ]
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "ALERTS{alertstate=\"firing\", severity=~\"$severity\", server_id=~\"$server\", name!~\"sentinel-agent.*|sentinelone.*|sentinel.*|snapd(\\\\.service|\\\\..*)|anacron\\\\.service|apt-daily.*|unattended-upgrades\\\\.service|packagekit\\\\.service|fwupd\\\\.service|run-r.*\"}",
+          "format": "table",
+          "instant": true,
+          "refId": "A"
+        }
+      ],
+      "title": "Alert Aktif Firing Saat Ini",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true,
+              "Value": true,
+              "__name__": true,
+              "alertstate": true,
+              "datacenter": true,
+              "host": true,
+              "job": true,
+              "monitor": true
+            },
+            "indexByName": {
+              "Alert": 1,
+              "application": 4,
+              "instance": 6,
+              "lokasi": 5,
+              "Unit": 3,
+              "Server": 2,
+              "Severity": 0
+            },
+            "renameByName": {
+              "application": "Aplikasi",
+              "instance": "Instance",
+              "lokasi": "Lokasi",
+              "alertname": "Alert",
+              "server_id": "Server",
+              "severity": "Severity",
+              "name": "Unit"
+            }
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "description": "Service Linux yang wajib aktif (sticky watch) namun sedang mati. Klik baris untuk langsung membuka log crash unit di Loki.",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "filterable": true,
+            "inspect": false
+          },
+          "noValue": "Semua service sticky aktif"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Service"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Unit Service"
+              },
+              {
+                "id": "custom.width",
+                "value": 180
+              },
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "targetBlank": false,
+                    "title": "Lihat Log Crash Service (Loki)",
+                    "url": "/d/lrt-infra-log-server?var-server=${__data.fields.server_id}&var-unit=${__data.fields.name}&${__url_time_range}"
+                  },
+                  {
+                    "targetBlank": false,
+                    "title": "Buka Detail Server",
+                    "url": "/d/lrt-infra-detail-server?var-server=${__data.fields.server_id}&${__url_time_range}"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Server"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Server"
+              },
+              {
+                "id": "custom.width",
+                "value": 320
+              },
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "targetBlank": false,
+                    "title": "Lihat Log Crash Service (Loki)",
+                    "url": "/d/lrt-infra-log-server?var-server=${__data.fields.server_id}&var-unit=${__data.fields.name}&${__url_time_range}"
+                  },
+                  {
+                    "targetBlank": false,
+                    "title": "Buka Detail Server",
+                    "url": "/d/lrt-infra-detail-server?var-server=${__data.fields.server_id}&${__url_time_range}"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Server"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 320
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Aplikasi"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 180
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "application"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 180
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 10,
+        "w": 10,
+        "x": 14,
+        "y": 6
+      },
+      "id": 8,
+      "options": {
+        "cellHeight": "sm",
+        "footer": {
+          "countRows": false,
+          "enablePagination": true,
+          "fields": "",
+          "reducer": [
+            "sum"
+          ],
+          "show": false
+        },
+        "showHeader": true,
+        "sortBy": [
+          {
+            "desc": false,
+            "displayName": "Server"
+          }
+        ]
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "max by (server_id, name, application, lokasi) ((lrt_service_expected{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\", name!~\"sentinel-agent.*|sentinelone.*|sentinel.*|snapd(\\\\.service|\\\\..*)|anacron\\\\.service|apt-daily.*|unattended-upgrades\\\\.service|packagekit\\\\.service|fwupd\\\\.service|run-r.*\"} == 1) and on(server_id, name) (lrt_service_up{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\", name!~\"sentinel-agent.*|sentinelone.*|sentinel.*|snapd(\\\\.service|\\\\..*)|anacron\\\\.service|apt-daily.*|unattended-upgrades\\\\.service|packagekit\\\\.service|fwupd\\\\.service|run-r.*\"} == 0))",
+          "format": "table",
+          "instant": true,
+          "refId": "A"
+        }
+      ],
+      "title": "Service Mati Saat Ini — Sticky Watch Linux",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true,
+              "Value": true
+            },
+            "indexByName": {
+              "application": 2,
+              "lokasi": 3,
+              "Service": 1,
+              "Server": 0
+            },
+            "renameByName": {
+              "application": "Aplikasi",
+              "lokasi": "Lokasi",
+              "name": "Service",
+              "server_id": "Server"
+            }
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 16
+      },
+      "id": 102,
+      "panels": [],
+      "title": "Server Offline & Antrean Alert",
+      "type": "row",
+      "options": {}
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "description": "Server offline yang sempat online dalam 2 hari terakhir, serta probe HTTP/TCP yang gagal.",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "filterable": true,
+            "inspect": false
+          },
+          "noValue": "Tidak ada server DOWN atau probe gagal"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Jenis"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Jenis"
+              },
+              {
+                "id": "custom.width",
+                "value": 135
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "mode": "basic",
+                  "type": "color-background"
+                }
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "options": {
+                      "Probe HTTP Gagal": {
+                        "color": "red",
+                        "index": 1
+                      },
+                      "Probe TCP Gagal": {
+                        "color": "orange",
+                        "index": 2
+                      },
+                      "Server DOWN": {
+                        "color": "dark-red",
+                        "index": 0
+                      }
+                    },
+                    "type": "value"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Server"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Server"
+              },
+              {
+                "id": "custom.width",
+                "value": 320
+              },
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "targetBlank": false,
+                    "title": "Buka Detail Server",
+                    "url": "/d/lrt-infra-detail-server?var-server=${__data.fields.server_id}&${__url_time_range}"
+                  },
+                  {
+                    "targetBlank": false,
+                    "title": "Buka Log Server (Loki)",
+                    "url": "/d/lrt-infra-log-server?var-server=${__data.fields.server_id}&${__url_time_range}"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Server"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 320
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Aplikasi"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 180
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "application"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 180
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 12,
+        "x": 0,
+        "y": 17
+      },
+      "id": 9,
+      "options": {
+        "cellHeight": "sm",
+        "footer": {
+          "countRows": false,
+          "enablePagination": true,
+          "fields": "",
+          "reducer": [
+            "sum"
+          ],
+          "show": false
+        },
+        "showHeader": true,
+        "sortBy": [
+          {
+            "desc": false,
+            "displayName": "Jenis"
+          }
+        ]
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "label_replace(max by (server_id, instance, application, lokasi) ((up{job=~\"node|windows\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"} == 0) and (max_over_time(up{job=~\"node|windows\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}[2d]) == 1)), \"jenis\", \"Server DOWN\", \"\", \"\") or label_replace(max by (server_id, instance, application, lokasi) (probe_success{job=\"blackbox-http\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"} == 0), \"jenis\", \"Probe HTTP Gagal\", \"\", \"\") or label_replace(label_replace(label_replace(max by (server_id, instance) (probe_success{job=\"blackbox-tcp\", server_id=~\"$server\"} == 0), \"jenis\", \"Probe TCP Gagal\", \"\", \"\"), \"application\", \"-\", \"\", \"\"), \"lokasi\", \"-\", \"\", \"\")",
+          "format": "table",
+          "instant": true,
+          "refId": "A"
+        }
+      ],
+      "title": "Daftar Server Offline & Probe Gagal",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true,
+              "Value": true
+            },
+            "indexByName": {
+              "application": 3,
+              "instance": 2,
+              "Jenis": 0,
+              "lokasi": 4,
+              "Server": 1
+            },
+            "renameByName": {
+              "application": "Aplikasi",
+              "instance": "Instance",
+              "lokasi": "Lokasi",
+              "jenis": "Jenis",
+              "server_id": "Server"
+            }
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "description": "Status antrean alert Prometheus (firing & pending) yang dikirim ke Alertmanager. Memakai metrik ALERTS Prometheus karena handleGrafanaManagedAlerts=false.",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "filterable": true,
+            "inspect": false
+          },
+          "noValue": "Tidak ada alert firing/pending di antrean"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "alertstate"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "State"
+              },
+              {
+                "id": "custom.width",
+                "value": 90
+              },
+              {
+                "id": "custom.align",
+                "value": "center"
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "mode": "basic",
+                  "type": "color-background"
+                }
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "options": {
+                      "firing": {
+                        "color": "red",
+                        "index": 0,
+                        "text": "FIRING"
+                      },
+                      "pending": {
+                        "color": "yellow",
+                        "index": 1,
+                        "text": "PENDING"
+                      }
+                    },
+                    "type": "value"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "server_id"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Server"
+              },
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "targetBlank": false,
+                    "title": "Buka Detail Server",
+                    "url": "/d/lrt-infra-detail-server?var-server=${__data.fields.server_id}&${__url_time_range}"
+                  },
+                  {
+                    "targetBlank": false,
+                    "title": "Buka Log Server (Loki)",
+                    "url": "/d/lrt-infra-log-server?var-server=${__data.fields.server_id}&${__url_time_range}"
+                  }
+                ]
+              },
+              {
+                "id": "custom.width",
+                "value": 320
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Server"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 320
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Aplikasi"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 180
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "application"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 180
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 12,
+        "x": 12,
+        "y": 17
+      },
+      "id": 10,
+      "options": {
+        "cellHeight": "sm",
+        "footer": {
+          "countRows": false,
+          "enablePagination": true,
+          "fields": "",
+          "reducer": [
+            "sum"
+          ],
+          "show": false
+        },
+        "showHeader": true,
+        "sortBy": [
+          {
+            "desc": false,
+            "displayName": "State"
+          }
+        ]
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "ALERTS{alertstate=~\"firing|pending\", severity=~\"$severity\", server_id=~\"$server\", name!~\"sentinel-agent.*|sentinelone.*|sentinel.*|snapd(\\\\.service|\\\\..*)|anacron\\\\.service|apt-daily.*|unattended-upgrades\\\\.service|packagekit\\\\.service|fwupd\\\\.service|run-r.*\"}",
+          "format": "table",
+          "instant": true,
+          "refId": "A"
+        }
+      ],
+      "title": "Antrean Notifikasi Alertmanager (Firing & Pending)",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true,
+              "Value": true,
+              "__name__": true,
+              "datacenter": true,
+              "host": true,
+              "job": true,
+              "monitor": true
+            },
+            "indexByName": {
+              "alertname": 2,
+              "alertstate": 0,
+              "instance": 4,
+              "server_id": 3,
+              "severity": 1
+            },
+            "renameByName": {
+              "alertname": "Alert",
+              "instance": "Instance",
+              "severity": "Severity"
+            }
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 26
+      },
+      "id": 103,
+      "panels": [],
+      "title": "Timeline & Analisis Flapping Insiden",
+      "type": "row",
+      "options": {}
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "description": "Timeline alert firing sepanjang rentang waktu terpilih untuk mendeteksi insiden yang berulang/flapping.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "custom": {
+            "fillOpacity": 85,
+            "lineWidth": 0,
+            "spanNulls": false
+          },
+          "mappings": [
+            {
+              "options": {
+                "1": {
+                  "color": "red",
+                  "index": 0,
+                  "text": "FIRING"
+                }
+              },
+              "type": "value"
+            }
+          ],
+          "noValue": "Tidak ada riwayat alert firing pada rentang ini",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 1
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 16,
+        "w": 24,
+        "x": 0,
+        "y": 27
+      },
+      "id": 11,
+      "options": {
+        "alignValue": "left",
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": false
+        },
+        "mergeValues": true,
+        "rowHeight": 0.9,
+        "showValue": "never",
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "max by (alertname, server_id, severity) (ALERTS{alertstate=\"firing\", severity=~\"$severity\", server_id=~\"$server\", name!~\"sentinel-agent.*|sentinelone.*|sentinel.*|snapd(\\\\.service|\\\\..*)|anacron\\\\.service|apt-daily.*|unattended-upgrades\\\\.service|packagekit\\\\.service|fwupd\\\\.service|run-r.*\"})",
+          "legendFormat": "{{alertname}} · {{server_id}}",
+          "refId": "A"
+        }
+      ],
+      "title": "Riwayat Timeline Alert Firing",
+      "type": "state-timeline",
+      "maxDataPoints": 80
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "description": "Jumlah alert firing aktif dikelompokkan berdasarkan jenis alert.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "min": 0,
+          "noValue": "0",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "yellow",
+                "value": 1
+              },
+              {
+                "color": "red",
+                "value": 3
+              }
+            ]
+          },
+          "unit": "short"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Server"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 320
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "server_id"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 320
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Aplikasi"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 180
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "application"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 180
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 24,
+        "x": 0,
+        "y": 43
+      },
+      "id": 12,
+      "options": {
+        "displayMode": "gradient",
+        "maxVizHeight": 300,
+        "minVizHeight": 16,
+        "minVizWidth": 72,
+        "namePlacement": "left",
+        "orientation": "horizontal",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "/^Value$/",
+          "values": true
+        },
+        "showUnfilled": true,
+        "sizing": "auto",
+        "valueMode": "color"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "count by (alertname) (ALERTS{alertstate=\"firing\", severity=~\"$severity\", server_id=~\"$server\", name!~\"sentinel-agent.*|sentinelone.*|sentinel.*|snapd(\\\\.service|\\\\..*)|anacron\\\\.service|apt-daily.*|unattended-upgrades\\\\.service|packagekit\\\\.service|fwupd\\\\.service|run-r.*\"})",
+          "format": "table",
+          "instant": true,
+          "refId": "A"
+        }
+      ],
+      "title": "Frekuensi Alert per Jenis & Server",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true
+            },
+            "indexByName": {
+              "Jumlah": 1,
+              "Alert": 0
+            },
+            "renameByName": {
+              "Value": "Jumlah",
+              "alertname": "Alert"
+            }
+          }
+        }
+      ],
+      "type": "bargauge"
+    },
+    {
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 51
+      },
+      "id": 104,
+      "panels": [],
+      "title": "Korelasi Log Penyebab Insiden (Loki)",
+      "type": "row",
+      "options": {}
+    },
+    {
+      "datasource": {
+        "type": "loki",
+        "uid": "loki"
+      },
+      "description": "Stream log kritis lintas sumber Loki untuk menemukan akar masalah insiden/crash service.",
+      "gridPos": {
+        "h": 10,
+        "w": 24,
+        "x": 0,
+        "y": 52
+      },
+      "id": 13,
+      "links": [
+        {
+          "targetBlank": false,
+          "title": "Buka Log Server Lengkap",
+          "url": "/d/lrt-infra-log-server?var-server=$server&${__url_time_range}"
+        }
+      ],
+      "options": {
+        "dedupStrategy": "none",
+        "enableLogDetails": true,
+        "prettifyLogMessage": false,
+        "showCommonLabels": false,
+        "showLabels": true,
+        "showTime": true,
+        "sortOrder": "Descending",
+        "wrapLogMessage": true
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "loki",
+            "uid": "loki"
+          },
+          "expr": "{server_id=~\"$server\", job=~\".+\"} |~ \"(?i)(emerg|alert|crit|fatal|panic|oom-killer|killed process|segfault|i/o error|failed to start|main process exited|entered failed state)\"",
+          "refId": "A"
+        }
+      ],
+      "title": "Log Kritis & Error Terkait Insiden - Loki",
+      "type": "logs"
+    }
+  ],
+  "refresh": "30s",
+  "schemaVersion": 39,
+  "tags": [
+    "infra-baru",
+    "lrt-jabodebek"
+  ],
+  "templating": {
+    "list": [
+      {
+        "allValue": ".*",
+        "current": {
+          "selected": false,
+          "text": "All",
+          "value": "$__all"
+        },
+        "datasource": {
+          "type": "prometheus",
+          "uid": "prometheus"
+        },
+        "definition": "label_values(up{job=~\"node|windows\"}, lokasi)",
+        "hide": 0,
+        "includeAll": true,
+        "label": "Lokasi",
+        "multi": true,
+        "name": "lokasi",
+        "options": [],
+        "query": {
+          "qryType": 1,
+          "query": "label_values(up{job=~\"node|windows\"}, lokasi)",
+          "refId": "PrometheusVariableQueryEditor-VariableQuery"
+        },
+        "refresh": 2,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 1,
+        "type": "query"
+      },
+      {
+        "allValue": ".*",
+        "current": {
+          "selected": false,
+          "text": "All",
+          "value": "$__all"
+        },
+        "datasource": {
+          "type": "prometheus",
+          "uid": "prometheus"
+        },
+        "definition": "label_values(up{job=~\"node|windows\", lokasi=~\"$lokasi\"}, application)",
+        "hide": 0,
+        "includeAll": true,
+        "label": "Aplikasi",
+        "multi": true,
+        "name": "application",
+        "options": [],
+        "query": {
+          "qryType": 1,
+          "query": "label_values(up{job=~\"node|windows\", lokasi=~\"$lokasi\"}, application)",
+          "refId": "PrometheusVariableQueryEditor-VariableQuery"
+        },
+        "refresh": 2,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 1,
+        "type": "query"
+      },
+      {
+        "allValue": ".*",
+        "current": {
+          "selected": false,
+          "text": "All",
+          "value": "$__all"
+        },
+        "datasource": {
+          "type": "prometheus",
+          "uid": "prometheus"
+        },
+        "definition": "label_values(up{job=~\"node|windows\", lokasi=~\"$lokasi\", application=~\"$application\"}, server_id)",
+        "hide": 0,
+        "includeAll": true,
+        "label": "Server",
+        "multi": true,
+        "name": "server",
+        "options": [],
+        "query": {
+          "qryType": 1,
+          "query": "label_values(up{job=~\"node|windows\", lokasi=~\"$lokasi\", application=~\"$application\"}, server_id)",
+          "refId": "PrometheusVariableQueryEditor-VariableQuery"
+        },
+        "refresh": 2,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 1,
+        "type": "query"
+      },
+      {
+        "allValue": ".*",
+        "current": {
+          "selected": true,
+          "text": [
+            "All"
+          ],
+          "value": [
+            "$__all"
+          ]
+        },
+        "hide": 0,
+        "includeAll": true,
+        "label": "Severity",
+        "multi": true,
+        "name": "severity",
+        "options": [
+          {
+            "selected": true,
+            "text": "All",
+            "value": "$__all"
+          },
+          {
+            "selected": false,
+            "text": "critical",
+            "value": "critical"
+          },
+          {
+            "selected": false,
+            "text": "warning",
+            "value": "warning"
+          },
+          {
+            "selected": false,
+            "text": "info",
+            "value": "info"
+          }
+        ],
+        "query": "critical,warning,info",
+        "skipUrlSync": false,
+        "type": "custom"
+      }
+    ]
+  },
+  "time": {
+    "from": "now-24h",
+    "to": "now"
+  },
+  "timepicker": {},
+  "timezone": "Asia/Jakarta",
+  "title": "Infra 04 - Insiden & Alert",
+  "uid": "lrt-infra-insiden-alert",
+  "version": 4,
+  "description": ""
+}

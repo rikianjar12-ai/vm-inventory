@@ -1,0 +1,18 @@
+{
+  "grafana": "http://192.168.38.11:3001",
+  "folderTitle": "New Dashboard",
+  "folderUid": "ag8pra7g1g268d",
+  "folderId": 9,
+  "folderUrl": "/dashboards/f/ag8pra7g1g268d/",
+  "searchUrl": "http://192.168.38.11:3001/dashboards?query=New Dashboard",
+  "dashboards": [
+    {"title": "Infra 01 - Overview Infrastruktur", "uid": "lrt-infra-overview", "url": "/d/lrt-infra-overview/infra-01-overview-infrastruktur", "file": "infra-01-overview.json"},
+    {"title": "Infra 02 - Detail Server", "uid": "lrt-infra-detail-server", "url": "/d/lrt-infra-detail-server/infra-02-detail-server", "file": "infra-02-detail-server.json"},
+    {"title": "Infra 02 - Detail Server2", "uid": "lrt-infra-detail-server2", "url": "/d/lrt-infra-detail-server2/infra-02-detail-server2", "file": "infra-02-detail-server2.json"},
+    {"title": "Infra 03 - Jaringan & Infrastruktur", "uid": "lrt-infra-jaringan", "url": "/d/lrt-infra-jaringan/infra-03-jaringan-and-infrastruktur", "file": "infra-03-jaringan.json"},
+    {"title": "Infra 04 - Insiden & Alert", "uid": "lrt-infra-insiden-alert", "url": "/d/lrt-infra-insiden-alert/infra-04-insiden-and-alert", "file": "infra-04-insiden-alert.json"},
+    {"title": "Infra 05 - Log Server (Syslog, Login, Service)", "uid": "lrt-infra-log-server", "url": "/d/lrt-infra-log-server/infra-05-log-server-syslog-login-service", "file": "infra-05-log-server.json"},
+    {"title": "Infra 06 - Capacity Planning & Prediksi Resource", "uid": "lrt-infra-capacity-planning", "url": "/d/lrt-infra-capacity-planning/infra-06-capacity-planning-and-prediksi-resource", "file": "infra-06-capacity-planning.json"},
+    {"title": "Infra 09 - Self-Monitoring Stack Observability", "uid": "lrt-infra-self-monitoring", "url": "/d/lrt-infra-self-monitoring/infra-09-self-monitoring-stack-observability", "file": "infra-09-self-monitoring.json"}
+  ]
+}

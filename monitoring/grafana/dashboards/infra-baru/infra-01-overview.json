@@ -1,0 +1,2056 @@
+{
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": {
+          "type": "grafana",
+          "uid": "-- Grafana --"
+        },
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 1,
+  "id": 11,
+  "links": [
+    {
+      "asDropdown": false,
+      "icon": "dashboard",
+      "includeVars": false,
+      "keepTime": true,
+      "tags": [],
+      "targetBlank": false,
+      "title": "Overview",
+      "tooltip": "Ringkasan kesehatan seluruh infrastruktur",
+      "type": "link",
+      "url": "/d/lrt-infra-overview"
+    },
+    {
+      "asDropdown": false,
+      "icon": "dashboard",
+      "includeVars": false,
+      "keepTime": true,
+      "tags": [],
+      "targetBlank": false,
+      "title": "Detail Server",
+      "tooltip": "Metrik mendalam per server (CPU, RAM, Disk, Network, Service, Log)",
+      "type": "link",
+      "url": "/d/lrt-infra-detail-server"
+    },
+    {
+      "asDropdown": false,
+      "icon": "dashboard",
+      "includeVars": false,
+      "keepTime": true,
+      "tags": [],
+      "targetBlank": false,
+      "title": "Jaringan",
+      "tooltip": "Probe HTTP/TCP, latensi, dan kesehatan jaringan",
+      "type": "link",
+      "url": "/d/lrt-infra-jaringan"
+    },
+    {
+      "asDropdown": false,
+      "icon": "bolt",
+      "includeVars": false,
+      "keepTime": true,
+      "tags": [],
+      "targetBlank": false,
+      "title": "Insiden & Alert",
+      "tooltip": "Alert aktif, server DOWN, dan service mati",
+      "type": "link",
+      "url": "/d/lrt-infra-insiden-alert"
+    },
+    {
+      "asDropdown": false,
+      "icon": "doc",
+      "includeVars": false,
+      "keepTime": true,
+      "tags": [],
+      "targetBlank": false,
+      "title": "Log Server",
+      "tooltip": "Eksplorasi log syslog, auth/SSH, dan systemd via Loki",
+      "type": "link",
+      "url": "/d/lrt-infra-log-server"
+    }
+  ],
+  "panels": [
+    {
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      },
+      "id": 100,
+      "panels": [],
+      "title": "Kesehatan Fleet",
+      "type": "row",
+      "options": {}
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "description": "Total host Linux & Windows yang terpantau sesuai filter.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "fixedColor": "blue",
+            "mode": "fixed"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "unit": "short",
+          "displayName": "Total"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 0,
+        "y": 1
+      },
+      "id": 1,
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "percentChangeColorMode": "standard",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "textMode": "value",
+        "wideLayout": true
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "count(up{job=~\"node|windows\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}) or vector(0)",
+          "instant": true,
+          "legendFormat": "Total",
+          "refId": "A"
+        }
+      ],
+      "title": "Total Server",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "description": "Jumlah server yang merespons scrape exporter.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "fixedColor": "green",
+            "mode": "fixed"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "unit": "short",
+          "displayName": "Server Online"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 4,
+        "y": 1
+      },
+      "id": 2,
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "percentChangeColorMode": "standard",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "textMode": "value",
+        "wideLayout": true
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "count(up{job=~\"node|windows\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"} == 1) or vector(0)",
+          "instant": true,
+          "legendFormat": "Online",
+          "refId": "A"
+        }
+      ],
+      "title": "Server Online",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "description": "Server yang sempat online dalam 2 hari terakhir, tetapi sekarang offline.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "links": [
+            {
+              "targetBlank": false,
+              "title": "Lihat Insiden & Alert",
+              "url": "/d/lrt-infra-insiden-alert?${__url_time_range}"
+            }
+          ],
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 1
+              }
+            ]
+          },
+          "unit": "short",
+          "displayName": "Server Offline"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 8,
+        "y": 1
+      },
+      "id": 3,
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "percentChangeColorMode": "standard",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "textMode": "value",
+        "wideLayout": true
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "count((up{job=~\"node|windows\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"} == 0) and (max_over_time(up{job=~\"node|windows\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}[2d]) == 1)) or vector(0)",
+          "instant": true,
+          "legendFormat": "Offline",
+          "refId": "A"
+        }
+      ],
+      "title": "Server Offline",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "description": "Jumlah service sticky (lrt_service_expected=1) yang sedang tidak aktif.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "links": [
+            {
+              "targetBlank": false,
+              "title": "Lihat Insiden & Alert",
+              "url": "/d/lrt-infra-insiden-alert?${__url_time_range}"
+            }
+          ],
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 1
+              }
+            ]
+          },
+          "unit": "short",
+          "displayName": "Mati"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 12,
+        "y": 1
+      },
+      "id": 4,
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "percentChangeColorMode": "standard",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "textMode": "value",
+        "wideLayout": true
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "count(max by (server_id, name) ((lrt_service_expected{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\", name!~\"sentinel-agent.*|sentinelone.*|sentinel.*|snapd(\\\\.service|\\\\..*)|anacron\\\\.service|apt-daily.*|unattended-upgrades\\\\.service|packagekit\\\\.service|fwupd\\\\.service|run-r.*\"} == 1) and on(server_id, name) (lrt_service_up{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\", name!~\"sentinel-agent.*|sentinelone.*|sentinel.*|snapd(\\\\.service|\\\\..*)|anacron\\\\.service|apt-daily.*|unattended-upgrades\\\\.service|packagekit\\\\.service|fwupd\\\\.service|run-r.*\"} == 0))) or vector(0)",
+          "instant": true,
+          "legendFormat": "Mati",
+          "refId": "A"
+        }
+      ],
+      "title": "Service Mati (Linux)",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "description": "Jumlah alert Prometheus yang berstatus firing saat ini.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "links": [
+            {
+              "targetBlank": false,
+              "title": "Lihat Insiden & Alert",
+              "url": "/d/lrt-infra-insiden-alert?${__url_time_range}"
+            }
+          ],
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 1
+              }
+            ]
+          },
+          "unit": "short",
+          "displayName": "Firing"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 16,
+        "y": 1
+      },
+      "id": 5,
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "percentChangeColorMode": "standard",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "textMode": "value",
+        "wideLayout": true
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "count(ALERTS{alertstate=\"firing\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\", name!~\"sentinel-agent.*|sentinelone.*|sentinel.*|snapd(\\\\.service|\\\\..*)|anacron\\\\.service|apt-daily.*|unattended-upgrades\\\\.service|packagekit\\\\.service|fwupd\\\\.service|run-r.*\"}) or vector(0)",
+          "instant": true,
+          "legendFormat": "Firing",
+          "refId": "A"
+        }
+      ],
+      "title": "Alert Firing",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "loki",
+        "uid": "loki"
+      },
+      "description": "Total baris log error/crit/fatal/panic/oom/failed di Loki dalam 1 jam terakhir.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "links": [
+            {
+              "targetBlank": false,
+              "title": "Buka Log Server",
+              "url": "/d/lrt-infra-log-server?${__url_time_range}"
+            }
+          ],
+          "mappings": [],
+          "noValue": "0",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "yellow",
+                "value": 1
+              },
+              {
+                "color": "red",
+                "value": 50
+              }
+            ]
+          },
+          "unit": "short",
+          "displayName": "Error / 1 jam"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 20,
+        "y": 1
+      },
+      "id": 6,
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "percentChangeColorMode": "standard",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "textMode": "value",
+        "wideLayout": true
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "loki",
+            "uid": "loki"
+          },
+          "expr": "sum(count_over_time({server_id=~\"$server\", job=~\".+\"} |~ \"(?i)(error|err|crit|fatal|panic|oom-killer|failed)\" [1h]))",
+          "legendFormat": "Error / 1 jam",
+          "queryType": "instant",
+          "refId": "A"
+        }
+      ],
+      "title": "Log Error Loki (1 Jam)",
+      "type": "stat"
+    },
+    {
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 5
+      },
+      "id": 101,
+      "panels": [],
+      "title": "Fokus Masalah & Ringkasan Server",
+      "type": "row",
+      "options": {}
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "description": "Menampilkan hanya server offline, service Linux mati, atau host dengan CPU/RAM/Disk di atas 85%. Kosong berarti semua sehat.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "filterable": true,
+            "inspect": false
+          },
+          "mappings": [],
+          "noValue": "Semua server & service sehat",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Server"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Server"
+              },
+              {
+                "id": "custom.width",
+                "value": 320
+              },
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "targetBlank": false,
+                    "title": "Buka Detail Server",
+                    "url": "/d/lrt-infra-detail-server?var-server=${__data.fields.server_id}&${__url_time_range}"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Masalah"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Masalah"
+              },
+              {
+                "id": "custom.width",
+                "value": 130
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "mode": "basic",
+                  "type": "color-background"
+                }
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "options": {
+                      "CPU > 85%": {
+                        "color": "orange",
+                        "index": 2
+                      },
+                      "Disk > 85%": {
+                        "color": "red",
+                        "index": 4
+                      },
+                      "RAM > 85%": {
+                        "color": "orange",
+                        "index": 3
+                      },
+                      "Server DOWN": {
+                        "color": "dark-red",
+                        "index": 0
+                      },
+                      "Service Mati": {
+                        "color": "red",
+                        "index": 1
+                      }
+                    },
+                    "type": "value"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Unit Service"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Unit Service"
+              },
+              {
+                "id": "custom.width",
+                "value": 160
+              },
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "targetBlank": false,
+                    "title": "Buka Log Service (Loki)",
+                    "url": "/d/lrt-infra-log-server?var-server=${__data.fields.server_id}&var-unit=${__data.fields.name}&${__url_time_range}"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Nilai"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Nilai"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              },
+              {
+                "id": "custom.width",
+                "value": 85
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Server"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 320
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Aplikasi"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 180
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "application"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 180
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 11,
+        "w": 12,
+        "x": 0,
+        "y": 6
+      },
+      "id": 7,
+      "options": {
+        "cellHeight": "sm",
+        "footer": {
+          "countRows": false,
+          "enablePagination": true,
+          "fields": "",
+          "reducer": [
+            "sum"
+          ],
+          "show": false
+        },
+        "showHeader": true,
+        "sortBy": [
+          {
+            "desc": false,
+            "displayName": "Masalah"
+          }
+        ]
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "label_replace(label_replace(max by (server_id, application, lokasi) ((up{job=~\"node|windows\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"} == 0) and (max_over_time(up{job=~\"node|windows\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}[2d]) == 1)), \"masalah\", \"Server DOWN\", \"\", \"\"), \"name\", \"-\", \"\", \"\") or label_replace(max by (server_id, name, application, lokasi) ((lrt_service_expected{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\", name!~\"sentinel-agent.*|sentinelone.*|sentinel.*|snapd(\\\\.service|\\\\..*)|anacron\\\\.service|apt-daily.*|unattended-upgrades\\\\.service|packagekit\\\\.service|fwupd\\\\.service|run-r.*\"} == 1) and on(server_id, name) (lrt_service_up{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\", name!~\"sentinel-agent.*|sentinelone.*|sentinel.*|snapd(\\\\.service|\\\\..*)|anacron\\\\.service|apt-daily.*|unattended-upgrades\\\\.service|packagekit\\\\.service|fwupd\\\\.service|run-r.*\"} == 0)), \"masalah\", \"Service Mati\", \"\", \"\") or label_replace(label_replace(max by (server_id, application, lokasi) (((100 * (1 - avg by (server_id, application, lokasi) (rate(node_cpu_seconds_total{mode=\"idle\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}[5m])))) or (100 * (1 - avg by (server_id, application, lokasi) (rate(windows_cpu_time_total{mode=\"idle\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}[5m])))))) > 85, \"masalah\", \"CPU > 85%\", \"\", \"\"), \"name\", \"-\", \"\", \"\") or label_replace(label_replace(max by (server_id, application, lokasi) (((100 * (1 - node_memory_MemAvailable_bytes{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"} / node_memory_MemTotal_bytes{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"})) or (100 * (1 - windows_memory_available_bytes{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"} / windows_cs_physical_memory_bytes{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"})))) > 85, \"masalah\", \"RAM > 85%\", \"\", \"\"), \"name\", \"-\", \"\", \"\") or label_replace(label_replace(max by (server_id, application, lokasi) (((100 - (100 * node_filesystem_avail_bytes{fstype!~\"tmpfs|overlay|squashfs|devtmpfs|nsfs|ramfs\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"} / node_filesystem_size_bytes{fstype!~\"tmpfs|overlay|squashfs|devtmpfs|nsfs|ramfs\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"})) or (100 - (100 * windows_logical_disk_free_bytes{volume=~\"[A-Z]:\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"} / windows_logical_disk_size_bytes{volume=~\"[A-Z]:\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"})))) > 85, \"masalah\", \"Disk > 85%\", \"\", \"\"), \"name\", \"-\", \"\", \"\")",
+          "format": "table",
+          "instant": true,
+          "refId": "A"
+        }
+      ],
+      "title": "Server & Service Bermasalah Saat Ini",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true,
+              "__name__": true,
+              "host": true,
+              "instance": true,
+              "job": true
+            },
+            "indexByName": {
+              "Nilai": 5,
+              "application": 3,
+              "lokasi": 4,
+              "Masalah": 0,
+              "Unit Service": 2,
+              "Server": 1
+            },
+            "renameByName": {
+              "application": "Aplikasi",
+              "lokasi": "Lokasi",
+              "Value": "Nilai",
+              "masalah": "Masalah",
+              "name": "Unit Service",
+              "server_id": "Server"
+            }
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "description": "Ringkasan metrik kunci per server (Linux & Windows). Klik nama server untuk drill-down ke Detail Server.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "filterable": true,
+            "inspect": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "yellow",
+                "value": 75
+              },
+              {
+                "color": "red",
+                "value": 85
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Server"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Server"
+              },
+              {
+                "id": "custom.width",
+                "value": 320
+              },
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "targetBlank": false,
+                    "title": "Buka Detail Server",
+                    "url": "/d/lrt-infra-detail-server?var-server=${__data.fields.server_id}&${__url_time_range}"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Status"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Status"
+              },
+              {
+                "id": "custom.width",
+                "value": 80
+              },
+              {
+                "id": "custom.align",
+                "value": "center"
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "mode": "basic",
+                  "type": "color-background"
+                }
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "options": {
+                      "0": {
+                        "color": "red",
+                        "index": 0,
+                        "text": "Offline"
+                      },
+                      "1": {
+                        "color": "green",
+                        "index": 1,
+                        "text": "Online"
+                      }
+                    },
+                    "type": "value"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "CPU %"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "CPU %"
+              },
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              },
+              {
+                "id": "custom.width",
+                "value": 85
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "mode": "gradient",
+                  "type": "gauge"
+                }
+              },
+              {
+                "id": "min",
+                "value": 0
+              },
+              {
+                "id": "max",
+                "value": 100
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "RAM %"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "RAM %"
+              },
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              },
+              {
+                "id": "custom.width",
+                "value": 85
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "mode": "gradient",
+                  "type": "gauge"
+                }
+              },
+              {
+                "id": "min",
+                "value": 0
+              },
+              {
+                "id": "max",
+                "value": 100
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Disk %"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Disk Max %"
+              },
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              },
+              {
+                "id": "custom.width",
+                "value": 95
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "mode": "gradient",
+                  "type": "gauge"
+                }
+              },
+              {
+                "id": "min",
+                "value": 0
+              },
+              {
+                "id": "max",
+                "value": 100
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Uptime"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Uptime"
+              },
+              {
+                "id": "unit",
+                "value": "dtdurations"
+              },
+              {
+                "id": "custom.width",
+                "value": 100
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "text",
+                      "value": null
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Server"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 320
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Aplikasi"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 180
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "application"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 180
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 11,
+        "w": 12,
+        "x": 12,
+        "y": 6
+      },
+      "id": 8,
+      "options": {
+        "cellHeight": "sm",
+        "footer": {
+          "countRows": false,
+          "enablePagination": true,
+          "fields": "",
+          "reducer": [
+            "sum"
+          ],
+          "show": false
+        },
+        "showHeader": true,
+        "sortBy": [
+          {
+            "desc": false,
+            "displayName": "Status"
+          },
+          {
+            "desc": true,
+            "displayName": "CPU %"
+          },
+          {
+            "desc": true,
+            "displayName": "Disk Max %"
+          }
+        ]
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "max by (server_id, application, lokasi) (up{job=~\"node|windows\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"})",
+          "format": "table",
+          "instant": true,
+          "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "max by (server_id, application, lokasi) (((100 * (1 - avg by (server_id, application, lokasi) (rate(node_cpu_seconds_total{mode=\"idle\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}[5m])))) or (100 * (1 - avg by (server_id, application, lokasi) (rate(windows_cpu_time_total{mode=\"idle\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}[5m]))))))",
+          "format": "table",
+          "instant": true,
+          "refId": "B"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "max by (server_id, application, lokasi) (((100 * (1 - node_memory_MemAvailable_bytes{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"} / node_memory_MemTotal_bytes{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"})) or (100 * (1 - windows_memory_available_bytes{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"} / windows_cs_physical_memory_bytes{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}))))",
+          "format": "table",
+          "instant": true,
+          "refId": "C"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "max by (server_id, application, lokasi) (((100 - (100 * node_filesystem_avail_bytes{fstype!~\"tmpfs|overlay|squashfs|devtmpfs|nsfs|ramfs\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"} / node_filesystem_size_bytes{fstype!~\"tmpfs|overlay|squashfs|devtmpfs|nsfs|ramfs\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"})) or (100 - (100 * windows_logical_disk_free_bytes{volume=~\"[A-Z]:\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"} / windows_logical_disk_size_bytes{volume=~\"[A-Z]:\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}))))",
+          "format": "table",
+          "instant": true,
+          "refId": "D"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "max by (server_id, application, lokasi) ((time() - node_boot_time_seconds{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}) or (time() - windows_system_system_up_time{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}))",
+          "format": "table",
+          "instant": true,
+          "refId": "E"
+        }
+      ],
+      "title": "Ringkasan Kesehatan Server",
+      "transformations": [
+        {
+          "id": "merge",
+          "options": {}
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true,
+              "__name__": true,
+              "host": true,
+              "instance": true,
+              "job": true
+            },
+            "indexByName": {
+              "Status": 3,
+              "CPU %": 4,
+              "RAM %": 5,
+              "Disk %": 6,
+              "Uptime": 7,
+              "application": 1,
+              "lokasi": 2,
+              "Server": 0
+            },
+            "renameByName": {
+              "application": "Aplikasi",
+              "lokasi": "Lokasi",
+              "Value #A": "Status",
+              "Value #B": "CPU %",
+              "Value #C": "RAM %",
+              "Value #D": "Disk %",
+              "Value #E": "Uptime",
+              "server_id": "Server"
+            }
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 17
+      },
+      "id": 102,
+      "panels": [],
+      "title": "Tekanan Kapasitas Top 5",
+      "type": "row",
+      "options": {}
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "description": "5 server dengan utilisasi CPU tertinggi (Linux & Windows). Klik bar untuk Detail Server.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "links": [
+            {
+              "targetBlank": false,
+              "title": "Buka Detail Server (${__field.labels.server_id})",
+              "url": "/d/lrt-infra-detail-server?var-server=${__field.labels.server_id}&${__url_time_range}"
+            }
+          ],
+          "mappings": [],
+          "max": 100,
+          "min": 0,
+          "noValue": "0",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "yellow",
+                "value": 70
+              },
+              {
+                "color": "red",
+                "value": 85
+              }
+            ]
+          },
+          "unit": "percent"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Server"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 320
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "server_id"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 320
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Aplikasi"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 180
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "application"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 180
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 6,
+        "x": 0,
+        "y": 18
+      },
+      "id": 9,
+      "options": {
+        "displayMode": "gradient",
+        "maxVizHeight": 300,
+        "minVizHeight": 16,
+        "minVizWidth": 72,
+        "namePlacement": "left",
+        "orientation": "horizontal",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showUnfilled": true,
+        "sizing": "auto",
+        "valueMode": "color"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "topk(5, max by (server_id) ((100 * (1 - avg by (server_id) (rate(node_cpu_seconds_total{mode=\"idle\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}[5m])))) or (100 * (1 - avg by (server_id) (rate(windows_cpu_time_total{mode=\"idle\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}[5m]))))))",
+          "instant": true,
+          "legendFormat": "{{server_id}}",
+          "refId": "A"
+        }
+      ],
+      "title": "Top 5 CPU Usage (%)",
+      "type": "bargauge"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "description": "5 server dengan penggunaan RAM tertinggi (Linux & Windows). Klik bar untuk Detail Server.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "links": [
+            {
+              "targetBlank": false,
+              "title": "Buka Detail Server (${__field.labels.server_id})",
+              "url": "/d/lrt-infra-detail-server?var-server=${__field.labels.server_id}&${__url_time_range}"
+            }
+          ],
+          "mappings": [],
+          "max": 100,
+          "min": 0,
+          "noValue": "0",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "yellow",
+                "value": 80
+              },
+              {
+                "color": "red",
+                "value": 90
+              }
+            ]
+          },
+          "unit": "percent"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Server"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 320
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "server_id"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 320
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Aplikasi"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 180
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "application"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 180
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 6,
+        "x": 6,
+        "y": 18
+      },
+      "id": 10,
+      "options": {
+        "displayMode": "gradient",
+        "maxVizHeight": 300,
+        "minVizHeight": 16,
+        "minVizWidth": 72,
+        "namePlacement": "left",
+        "orientation": "horizontal",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showUnfilled": true,
+        "sizing": "auto",
+        "valueMode": "color"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "topk(5, max by (server_id) ((100 * (1 - node_memory_MemAvailable_bytes{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"} / node_memory_MemTotal_bytes{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"})) or (100 * (1 - windows_memory_available_bytes{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"} / windows_cs_physical_memory_bytes{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}))))",
+          "instant": true,
+          "legendFormat": "{{server_id}}",
+          "refId": "A"
+        }
+      ],
+      "title": "Top 5 RAM Usage (%)",
+      "type": "bargauge"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "description": "5 server dengan kapasitas disk paling penuh (mengecualikan tmpfs/overlay/squashfs/devtmpfs/nsfs/ramfs).",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "links": [
+            {
+              "targetBlank": false,
+              "title": "Buka Detail Server (${__field.labels.server_id})",
+              "url": "/d/lrt-infra-detail-server?var-server=${__field.labels.server_id}&${__url_time_range}"
+            }
+          ],
+          "mappings": [],
+          "max": 100,
+          "min": 0,
+          "noValue": "0",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "yellow",
+                "value": 80
+              },
+              {
+                "color": "red",
+                "value": 90
+              }
+            ]
+          },
+          "unit": "percent"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Server"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 320
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "server_id"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 320
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Aplikasi"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 180
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "application"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 180
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 6,
+        "x": 12,
+        "y": 18
+      },
+      "id": 11,
+      "options": {
+        "displayMode": "gradient",
+        "maxVizHeight": 300,
+        "minVizHeight": 16,
+        "minVizWidth": 72,
+        "namePlacement": "left",
+        "orientation": "horizontal",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showUnfilled": true,
+        "sizing": "auto",
+        "valueMode": "color"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "topk(5, max by (server_id) ((100 - (100 * node_filesystem_avail_bytes{fstype!~\"tmpfs|overlay|squashfs|devtmpfs|nsfs|ramfs\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"} / node_filesystem_size_bytes{fstype!~\"tmpfs|overlay|squashfs|devtmpfs|nsfs|ramfs\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"})) or (100 - (100 * windows_logical_disk_free_bytes{volume=~\"[A-Z]:\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"} / windows_logical_disk_size_bytes{volume=~\"[A-Z]:\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}))))",
+          "instant": true,
+          "legendFormat": "{{server_id}}",
+          "refId": "A"
+        }
+      ],
+      "title": "Top 5 Disk Usage (%)",
+      "type": "bargauge"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "description": "5 server Linux dengan rasio Load 1 menit per vCPU tertinggi (>1.5 menandakan antrean CPU padat).",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "links": [
+            {
+              "targetBlank": false,
+              "title": "Buka Detail Server (${__field.labels.server_id})",
+              "url": "/d/lrt-infra-detail-server?var-server=${__field.labels.server_id}&${__url_time_range}"
+            }
+          ],
+          "mappings": [],
+          "max": 3,
+          "min": 0,
+          "noValue": "0",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "yellow",
+                "value": 1
+              },
+              {
+                "color": "red",
+                "value": 1.5
+              }
+            ]
+          },
+          "unit": "short"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Server"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 320
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "server_id"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 320
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Aplikasi"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 180
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "application"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 180
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 6,
+        "x": 18,
+        "y": 18
+      },
+      "id": 12,
+      "options": {
+        "displayMode": "gradient",
+        "maxVizHeight": 300,
+        "minVizHeight": 16,
+        "minVizWidth": 72,
+        "namePlacement": "left",
+        "orientation": "horizontal",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showUnfilled": true,
+        "sizing": "auto",
+        "valueMode": "color"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "topk(5, max by (server_id) (node_load1{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"} / count by (server_id) (node_cpu_seconds_total{mode=\"idle\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"})))",
+          "instant": true,
+          "legendFormat": "{{server_id}}",
+          "refId": "A"
+        }
+      ],
+      "title": "Top 5 Load Ratio (Linux Load1 / vCPU)",
+      "type": "bargauge"
+    },
+    {
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 26
+      },
+      "id": 103,
+      "panels": [],
+      "title": "Sinyal Anomali Log Loki",
+      "type": "row",
+      "options": {}
+    },
+    {
+      "datasource": {
+        "type": "loki",
+        "uid": "loki"
+      },
+      "description": "Lonjakan log error/fatal/panic/OOM/I/O error dari 5 server teratas di Loki. Klik seri untuk melihat log detail.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisBorderShow": false,
+            "drawStyle": "line",
+            "fillOpacity": 18,
+            "lineWidth": 2,
+            "pointSize": 5,
+            "showPoints": "never",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            }
+          },
+          "links": [
+            {
+              "targetBlank": false,
+              "title": "Buka Log Server (${__field.labels.server_id})",
+              "url": "/d/lrt-infra-log-server?var-server=${__field.labels.server_id}&${__url_time_range}"
+            }
+          ],
+          "min": 0,
+          "noValue": "0",
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 27
+      },
+      "id": 13,
+      "options": {
+        "legend": {
+          "calcs": [
+            "sum",
+            "max"
+          ],
+          "displayMode": "table",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "loki",
+            "uid": "loki"
+          },
+          "expr": "topk(5, sum by (server_id) (count_over_time({server_id=~\"$server\", job=~\".+\"} |~ \"(?i)(error|crit|fatal|panic|oom-killer|i/o error|segfault)\" [$__interval])))",
+          "legendFormat": "{{server_id}}",
+          "refId": "A"
+        }
+      ],
+      "title": "Tren Lonjakan Log Error (Top 5 Server)",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "loki",
+        "uid": "loki"
+      },
+      "description": "Percobaan login gagal SSH/Auth dari 5 server teratas di Loki (job auth & systemd).",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisBorderShow": false,
+            "drawStyle": "bars",
+            "fillOpacity": 75,
+            "lineWidth": 1,
+            "pointSize": 5,
+            "showPoints": "never",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "normal"
+            }
+          },
+          "links": [
+            {
+              "targetBlank": false,
+              "title": "Buka Log Auth (${__field.labels.server_id})",
+              "url": "/d/lrt-infra-log-server?var-server=${__field.labels.server_id}&${__url_time_range}"
+            }
+          ],
+          "min": 0,
+          "noValue": "0",
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 27
+      },
+      "id": 14,
+      "options": {
+        "legend": {
+          "calcs": [
+            "sum",
+            "max"
+          ],
+          "displayMode": "table",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "loki",
+            "uid": "loki"
+          },
+          "expr": "topk(5, sum by (server_id) (count_over_time({server_id=~\"$server\", job=~\"auth|systemd\"} |~ \"(?i)(failed password|invalid user|authentication failure|failed publickey)\" [$__interval])))",
+          "legendFormat": "{{server_id}}",
+          "refId": "A"
+        }
+      ],
+      "title": "Top 5 Gagal Login SSH / Auth (Loki)",
+      "type": "timeseries"
+    }
+  ],
+  "refresh": "30s",
+  "schemaVersion": 39,
+  "tags": [
+    "infra-baru",
+    "lrt-jabodebek"
+  ],
+  "templating": {
+    "list": [
+      {
+        "allValue": ".*",
+        "current": {
+          "selected": false,
+          "text": "All",
+          "value": "$__all"
+        },
+        "datasource": {
+          "type": "prometheus",
+          "uid": "prometheus"
+        },
+        "definition": "label_values(up{job=~\"node|windows\"}, lokasi)",
+        "hide": 0,
+        "includeAll": true,
+        "label": "Lokasi",
+        "multi": true,
+        "name": "lokasi",
+        "options": [],
+        "query": {
+          "qryType": 1,
+          "query": "label_values(up{job=~\"node|windows\"}, lokasi)",
+          "refId": "PrometheusVariableQueryEditor-VariableQuery"
+        },
+        "refresh": 2,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 1,
+        "type": "query"
+      },
+      {
+        "allValue": ".*",
+        "current": {
+          "selected": false,
+          "text": "All",
+          "value": "$__all"
+        },
+        "datasource": {
+          "type": "prometheus",
+          "uid": "prometheus"
+        },
+        "definition": "label_values(up{job=~\"node|windows\", lokasi=~\"$lokasi\"}, application)",
+        "hide": 0,
+        "includeAll": true,
+        "label": "Aplikasi",
+        "multi": true,
+        "name": "application",
+        "options": [],
+        "query": {
+          "qryType": 1,
+          "query": "label_values(up{job=~\"node|windows\", lokasi=~\"$lokasi\"}, application)",
+          "refId": "PrometheusVariableQueryEditor-VariableQuery"
+        },
+        "refresh": 2,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 1,
+        "type": "query"
+      },
+      {
+        "allValue": null,
+        "current": {
+          "selected": false,
+          "text": "All",
+          "value": "$__all"
+        },
+        "datasource": {
+          "type": "prometheus",
+          "uid": "prometheus"
+        },
+        "definition": "label_values(up{job=~\"node|windows\", lokasi=~\"$lokasi\", application=~\"$application\"}, server_id)",
+        "hide": 0,
+        "includeAll": true,
+        "label": "Server",
+        "multi": true,
+        "name": "server",
+        "options": [],
+        "query": {
+          "qryType": 1,
+          "query": "label_values(up{job=~\"node|windows\", lokasi=~\"$lokasi\", application=~\"$application\"}, server_id)",
+          "refId": "PrometheusVariableQueryEditor-VariableQuery"
+        },
+        "refresh": 2,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 1,
+        "type": "query"
+      }
+    ]
+  },
+  "time": {
+    "from": "now-6h",
+    "to": "now"
+  },
+  "timepicker": {},
+  "timezone": "Asia/Jakarta",
+  "title": "Infra 01 - Overview Infrastruktur",
+  "uid": "lrt-infra-overview",
+  "version": 4,
+  "description": ""
+}

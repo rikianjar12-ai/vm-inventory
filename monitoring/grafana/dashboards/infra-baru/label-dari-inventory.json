@@ -1,0 +1,42 @@
+{
+  "sumber": "Ekspor inventory produksi http://10.45.100.81/api/export/excel pada 30 Desember 2026, dicocokkan ke IP target Prometheus.",
+  "catatan": "Hanya IP yang cocok unik di inventory. Nama tidak dikarang. Dua target tetap unknown karena IP tidak ada di inventory.",
+  "cocok": [
+    {"ip": "192.168.64.14", "server_id_prometheus": "vm-app-immax-02-lrt-prd-dcd", "server_id_inventory": "vm-app-immax-02-lrt-prd-dcd", "application": "app-immax-02", "lokasi": "DCD"},
+    {"ip": "172.18.8.113", "server_id_prometheus": "db-survey-pelanggan-lrt", "server_id_inventory": "vm-db-survey-pelanggan-lrt-prd-dcc", "application": "db-survey-pelanggan", "lokasi": "DCC Vmware"},
+    {"ip": "192.168.64.18", "server_id_prometheus": "vm-app-new-pso-lrt-prd-dcd", "server_id_inventory": "vm-app-new-pso-lrt-prd-dcd", "application": "app-new-pso", "lokasi": "DCD"},
+    {"ip": "192.168.64.11", "server_id_prometheus": "db-penjadwalan-kereta-lrt-prd-dcd", "server_id_inventory": "vm-db-penjadwalan-kereta-lrt-prd-dcd", "application": "db-penjadwalan-kereta", "lokasi": "DCD"},
+    {"ip": "172.16.27.60", "server_id_prometheus": "app-pso-lrt", "server_id_inventory": "vm-app-pso-lrt-prd-dc", "application": "app-pso", "lokasi": "DC"},
+    {"ip": "192.168.64.4", "server_id_prometheus": "vm-app-cs-pengaduan-lrt-prd-dcd", "server_id_inventory": "vm-app-cs-pengaduan-lrt-prd-dcd", "application": "app-cs-pengaduan", "lokasi": "DCD"},
+    {"ip": "192.168.64.16", "server_id_prometheus": "vm-app-sonar-qube-lrt-prd-dcd", "server_id_inventory": "vm-app-sonar-qube-lrt-prd-dcd", "application": "app-sonar-qube", "lokasi": "DCD"},
+    {"ip": "192.168.64.25", "server_id_prometheus": "vm-app-master-jenkins-lrt-prd-dcd", "server_id_inventory": "vm-app-master-jenkins-lrt-prd-dcd", "application": "app-master-jenkins", "lokasi": "DCD"},
+    {"ip": "192.168.64.3", "server_id_prometheus": "vm-db-peta-interaktif-lrt-prd-dcd", "server_id_inventory": "vm-db-peta-interaktif-lrt-prd-dcd", "application": "db-peta-interaktif", "lokasi": "DCD"},
+    {"ip": "192.168.64.24", "server_id_prometheus": "vm-app-daily-check-backend-lrt-prd-dcd", "server_id_inventory": "vm-app-daily-check-backend-lrt-prd-dcd", "application": "app-daily-check-backend", "lokasi": "DCD"},
+    {"ip": "172.16.27.61", "server_id_prometheus": "db-pso-lrt", "server_id_inventory": "vm-db-pso-lrt-prd-dc", "application": "db-pso", "lokasi": "DC"},
+    {"ip": "192.168.64.2", "server_id_prometheus": "vm-app-peta-interaktif-lrt-prd-dcd", "server_id_inventory": "vm-app-peta-interaktif-lrt-prd-dcd", "application": "app-peta-interaktif", "lokasi": "DCD"},
+    {"ip": "192.168.64.5", "server_id_prometheus": "vm-db-csm-lrt-prd-dcd", "server_id_inventory": "vm-db-csm-lrt-prd-dcd", "application": "db-csm", "lokasi": "DCD"},
+    {"ip": "192.168.64.9", "server_id_prometheus": "app-penjadwalan-kereta-lrt-prd-dcd", "server_id_inventory": "vm-app-penjadwalan-kereta-lrt-prd-dcd", "application": "app-penjadwalan-kereta", "lokasi": "DCD"},
+    {"ip": "192.168.64.6", "server_id_prometheus": "vm-app-survey-pelanggan-lrt-prd-dcd", "server_id_inventory": "vm-app-survey-lrt-prd-dcd", "application": "app-survey", "lokasi": "DCD"},
+    {"ip": "172.16.27.74", "server_id_prometheus": "virtualtour-lrt-prd", "server_id_inventory": "vm-app-virtualtour-lrt-prd-dc", "application": "app-virtualtour", "lokasi": "DC"},
+    {"ip": "192.168.38.1", "server_id_prometheus": "vm-monitoring-server-lrt", "server_id_inventory": "vm-app-monitoring-server-lrt-prd-dcc", "application": "app-monitoring-server", "lokasi": "DCC Vmware"},
+    {"ip": "192.168.64.10", "server_id_prometheus": "db-penjadwalan-kereta-lrt-dev-dcd", "server_id_inventory": "vm-db-penjadwalan-kereta-lrt-dev-dcd", "application": "db-penjadwalan-kereta", "lokasi": "DCD"},
+    {"ip": "172.18.8.112", "server_id_prometheus": "app-survey-pelanggan-lrt", "server_id_inventory": "vm-app-survey-pelanggan-lrt-prd-dcc", "application": "app-survey-pelanggan", "lokasi": "DCC Vmware"},
+    {"ip": "192.168.64.26", "server_id_prometheus": "vm-app-agent-jenkins-lrt-prd-dcd", "server_id_inventory": "vm-app-agent-jenkins-lrt-prd-dcd", "application": "app-agent-jenkins", "lokasi": "DCD"},
+    {"ip": "192.168.64.23", "server_id_prometheus": "vm-db-daily-check-lrt-prd-dcd", "server_id_inventory": "vm-db-daily-check-lrt-prd-dcd", "application": "db-daily-check", "lokasi": "DCD"},
+    {"ip": "192.168.64.15", "server_id_prometheus": "vm-db-immax-lrt-prd-dcd", "server_id_inventory": "vm-db-immax-lrt-prd-dcd", "application": "db-immax", "lokasi": "DCD"},
+    {"ip": "192.168.64.19", "server_id_prometheus": "vm-db-new-pso-lrt-prd-dcd", "server_id_inventory": "vm-db-new-pso-lrt-prd-dcd", "application": "db-new-pso", "lokasi": "DCD"},
+    {"ip": "192.168.64.17", "server_id_prometheus": "vm-app-graylog-dev-dcd", "server_id_inventory": "vm-app-graylog-lrt-dev-dcd", "application": "app-graylog", "lokasi": "DCD"},
+    {"ip": "192.168.64.22", "server_id_prometheus": "vm-app-daily-check-lrt-prd-dcd", "server_id_inventory": "vm-app-daily-check-lrt-prd-dcd", "application": "app-daily-check", "lokasi": "DCD"},
+    {"ip": "192.168.64.12", "server_id_prometheus": "app-development-lrt-dev-dcd", "server_id_inventory": "vm-app-development-lrt-dev-dcd", "application": "app-development", "lokasi": "DCD"},
+    {"ip": "192.168.64.7", "server_id_prometheus": "vm-app-portal-layanan-lrt-prd-dcd", "server_id_inventory": "vm-app-portal-layanan-lrt-prd-dcd", "application": "app-portal-layanan", "lokasi": "DCD"},
+    {"ip": "172.18.8.114", "server_id_prometheus": "dashboard-survey-pelanggan-lrt", "server_id_inventory": "vm-dashboard-survey-pelanggan-lrt-prd-dcc", "application": "dashboard-survey-pelanggan", "lokasi": "DCC Vmware"},
+    {"ip": "192.168.64.13", "server_id_prometheus": "vm-app-immax-01-lrt-prd-dcd", "server_id_inventory": "vm-app-immax-01-lrt-prd-dcd", "application": "app-immax-01", "lokasi": "DCD"},
+    {"ip": "192.168.64.20", "server_id_prometheus": "vm-app-osis-lrt-dev-dcd", "server_id_inventory": "vm-app-osis-lrt-dev-dcd", "application": "app-osis", "lokasi": "DCD"},
+    {"ip": "172.16.26.96", "server_id_prometheus": "vm-app-db-pso-lrt-dev", "server_id_inventory": "vm-app-db-pso-lrt-dc-dev", "application": "app-db-pso", "lokasi": "DC"},
+    {"ip": "10.19.1.101", "server_id_prometheus": "Backendsupport-CDS", "server_id_inventory": "fsk-backend-peoplecounting-prod-occ", "application": "peoplecounting", "lokasi": "LRT"}
+  ],
+  "tetap_unknown": [
+    {"ip": "10.45.100.81", "server_id_prometheus": "vm-web-inventory-dc-prod_10.45.100.81", "alasan": "IP tidak ada di ekspor inventory produksi."},
+    {"ip": "172.16.24.52", "server_id_prometheus": "db-web-lrt02-dev", "alasan": "IP tidak ada di ekspor inventory produksi. Inventory hanya memuat 172.16.24.50 untuk app-web-lrt02."}
+  ]
+}

@@ -1,0 +1,3324 @@
+{
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": {
+          "type": "grafana",
+          "uid": "-- Grafana --"
+        },
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 1,
+  "id": 19,
+  "links": [
+    {
+      "asDropdown": true,
+      "icon": "dashboard",
+      "includeVars": false,
+      "keepTime": true,
+      "tags": [
+        "infra-baru"
+      ],
+      "targetBlank": false,
+      "title": "Suite Infra",
+      "tooltip": "Daftar semua dashboard suite Infra",
+      "type": "dashboards"
+    },
+    {
+      "asDropdown": false,
+      "icon": "dashboard",
+      "includeVars": false,
+      "keepTime": true,
+      "tags": [],
+      "targetBlank": false,
+      "title": "Overview",
+      "tooltip": "Infra 01 - Overview Infrastruktur",
+      "type": "link",
+      "url": "/d/lrt-infra-overview"
+    },
+    {
+      "asDropdown": false,
+      "icon": "dashboard",
+      "includeVars": false,
+      "keepTime": true,
+      "tags": [],
+      "targetBlank": false,
+      "title": "Detail Server",
+      "tooltip": "Infra 02 - Detail Server",
+      "type": "link",
+      "url": "/d/lrt-infra-detail-server"
+    }
+  ],
+  "panels": [
+    {
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      },
+      "id": 100,
+      "panels": [],
+      "title": "KPI Risiko Kapasitas & Efisiensi Fleet",
+      "type": "row",
+      "options": {}
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "description": "Jumlah mountpoint/volume (Linux & Windows) yang diprediksi habis dalam ≤ $horizon hari berdasarkan regresi linear $lookback.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 1
+              }
+            ]
+          },
+          "unit": "short",
+          "displayName": "Disk Diprediksi Penuh (≤ $horizon Hari)"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 0,
+        "y": 1
+      },
+      "id": 1,
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "percentChangeColorMode": "standard",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "textMode": "value",
+        "wideLayout": true
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "count(max by (server_id, mountpoint) ((predict_linear(node_filesystem_avail_bytes{fstype!~\"tmpfs|overlay|squashfs|devtmpfs|nsfs|ramfs\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}[$lookback], $horizon * 86400) <= 0) and (deriv(node_filesystem_avail_bytes{fstype!~\"tmpfs|overlay|squashfs|devtmpfs|nsfs|ramfs\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}[$lookback]) < -100)) or max by (server_id, mountpoint) (label_replace((predict_linear(windows_logical_disk_free_bytes{volume!~\"HarddiskVolume.*|_Total\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}[$lookback], $horizon * 86400) <= 0) and (deriv(windows_logical_disk_free_bytes{volume!~\"HarddiskVolume.*|_Total\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}[$lookback]) < -100), \"mountpoint\", \"$1\", \"volume\", \"(.*)\"))) or vector(0)",
+          "instant": true,
+          "refId": "A"
+        }
+      ],
+      "title": "Disk Diprediksi Penuh (≤ $horizon Hari)",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "description": "Jumlah mountpoint Linux yang inodenya diprediksi habis dalam ≤ $horizon hari.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 1
+              }
+            ]
+          },
+          "unit": "short",
+          "displayName": "Inode Diprediksi Penuh (≤ $horizon Hari - Linux)"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 4,
+        "y": 1
+      },
+      "id": 2,
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "percentChangeColorMode": "standard",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "textMode": "value",
+        "wideLayout": true
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "count(max by (server_id, mountpoint) ((predict_linear(node_filesystem_files_free{fstype!~\"tmpfs|overlay|squashfs|devtmpfs|nsfs|ramfs\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}[$lookback], $horizon * 86400) <= 0) and (deriv(node_filesystem_files_free{fstype!~\"tmpfs|overlay|squashfs|devtmpfs|nsfs|ramfs\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}[$lookback]) < -0.001))) or vector(0)",
+          "instant": true,
+          "refId": "A"
+        }
+      ],
+      "title": "Inode Diprediksi Penuh (≤ $horizon Hari - Linux)",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "description": "Jumlah server dengan persentil-95 utilisasi CPU di atas 80% selama $lookback.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 1
+              },
+              {
+                "color": "red",
+                "value": 3
+              }
+            ]
+          },
+          "unit": "short",
+          "displayName": "Server Saturated — P95 CPU > 80%"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 8,
+        "y": 1
+      },
+      "id": 3,
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "percentChangeColorMode": "standard",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "textMode": "value",
+        "wideLayout": true
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "count((quantile_over_time(0.95, (((100 * (1 - avg by (server_id, application, lokasi) (rate(node_cpu_seconds_total{mode=\"idle\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}[5m])))) or (100 * (1 - avg by (server_id, application, lokasi) (rate(windows_cpu_time_total{mode=\"idle\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}[5m]))))))[$lookback:1h])) > 80) or vector(0)",
+          "instant": true,
+          "refId": "A"
+        }
+      ],
+      "title": "Server Saturated — P95 CPU > 80%",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "description": "Jumlah server dengan persentil-95 utilisasi RAM di atas 85% selama $lookback.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 1
+              },
+              {
+                "color": "red",
+                "value": 3
+              }
+            ]
+          },
+          "unit": "short",
+          "displayName": "Server Saturated — P95 RAM > 85%"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 12,
+        "y": 1
+      },
+      "id": 4,
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "percentChangeColorMode": "standard",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "textMode": "value",
+        "wideLayout": true
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "count((quantile_over_time(0.95, ((max by (server_id, application, lokasi) (100 * (1 - node_memory_MemAvailable_bytes{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"} / node_memory_MemTotal_bytes{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"})) or max by (server_id, application, lokasi) (100 * (1 - windows_memory_available_bytes{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"} / windows_cs_physical_memory_bytes{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}))))[$lookback:1h])) > 85) or vector(0)",
+          "instant": true,
+          "refId": "A"
+        }
+      ],
+      "title": "Server Saturated — P95 RAM > 85%",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "description": "Jumlah server online dengan P95 CPU di bawah 20% dan P95 RAM di bawah 35% selama $lookback.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "fixedColor": "blue",
+            "mode": "fixed"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "unit": "short",
+          "displayName": "Kandidat Right-Sizing (Over-Provisioned)"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 16,
+        "y": 1
+      },
+      "id": 5,
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "percentChangeColorMode": "standard",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "textMode": "value",
+        "wideLayout": true
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "count((((quantile_over_time(0.95, (((100 * (1 - avg by (server_id, application, lokasi) (rate(node_cpu_seconds_total{mode=\"idle\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}[5m])))) or (100 * (1 - avg by (server_id, application, lokasi) (rate(windows_cpu_time_total{mode=\"idle\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}[5m]))))))[$lookback:1h])) < 20) and on(server_id, application, lokasi) ((quantile_over_time(0.95, ((max by (server_id, application, lokasi) (100 * (1 - node_memory_MemAvailable_bytes{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"} / node_memory_MemTotal_bytes{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"})) or max by (server_id, application, lokasi) (100 * (1 - windows_memory_available_bytes{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"} / windows_cs_physical_memory_bytes{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}))))[$lookback:1h])) < 35)) and on(server_id, application, lokasi) (max by (server_id, application, lokasi) (up{job=~\"node|windows\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"} == 1))) or vector(0)",
+          "instant": true,
+          "refId": "A"
+        }
+      ],
+      "title": "Kandidat Right-Sizing (Over-Provisioned)",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "description": "Persentase total kapasitas storage terpakai lintas seluruh host Linux & Windows terfilter.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "yellow",
+                "value": 75
+              },
+              {
+                "color": "red",
+                "value": 85
+              }
+            ]
+          },
+          "unit": "percent",
+          "displayName": "Utilisasi Storage Agregat Fleet (%)"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 20,
+        "y": 1
+      },
+      "id": 6,
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "percentChangeColorMode": "standard",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "textMode": "value",
+        "wideLayout": true
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "(((1 - ((sum(node_filesystem_avail_bytes{fstype!~\"tmpfs|overlay|squashfs|devtmpfs|nsfs|ramfs\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}) or vector(0)) + (sum(windows_logical_disk_free_bytes{volume!~\"HarddiskVolume.*|_Total\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}) or vector(0))) / ((sum(node_filesystem_size_bytes{fstype!~\"tmpfs|overlay|squashfs|devtmpfs|nsfs|ramfs\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}) or vector(0)) + (sum(windows_logical_disk_size_bytes{volume!~\"HarddiskVolume.*|_Total\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}) or vector(0)))) * 100) and (((sum(node_filesystem_size_bytes{fstype!~\"tmpfs|overlay|squashfs|devtmpfs|nsfs|ramfs\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}) or vector(0)) + (sum(windows_logical_disk_size_bytes{volume!~\"HarddiskVolume.*|_Total\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}) or vector(0))) > 0)) or vector(0)",
+          "instant": true,
+          "refId": "A"
+        }
+      ],
+      "title": "Utilisasi Storage Agregat Fleet (%)",
+      "type": "stat"
+    },
+    {
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 5
+      },
+      "id": 101,
+      "panels": [],
+      "title": "Prediksi Habisnya Disk & Laju Pertumbuhan",
+      "type": "row",
+      "options": {}
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "description": "Analisis kapasitas storage per mountpoint/volume (Linux & Windows), laju pertumbuhan GB/hari, dan estimasi sisa hari menuju penuh berdasarkan basis historis $lookback.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "filterable": true,
+            "inspect": false
+          },
+          "noValue": "-",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "text",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Server"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Server"
+              },
+              {
+                "id": "custom.width",
+                "value": 320
+              },
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "targetBlank": false,
+                    "title": "Buka Detail Server",
+                    "url": "/d/lrt-infra-detail-server?var-server=${__data.fields.server_id}&${__url_time_range}"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Mountpoint"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Mount / Volume"
+              },
+              {
+                "id": "custom.width",
+                "value": 150
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Kapasitas"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Total"
+              },
+              {
+                "id": "unit",
+                "value": "bytes"
+              },
+              {
+                "id": "custom.width",
+                "value": 95
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Terpakai %"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Terpakai %"
+              },
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              },
+              {
+                "id": "min",
+                "value": 0
+              },
+              {
+                "id": "max",
+                "value": 100
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "yellow",
+                      "value": 75
+                    },
+                    {
+                      "color": "red",
+                      "value": 85
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "mode": "gradient",
+                  "type": "gauge"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Pertumbuhan GB/hari"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Laju Tumbuh (GB/Hari)"
+              },
+              {
+                "id": "unit",
+                "value": "short"
+              },
+              {
+                "id": "decimals",
+                "value": 2
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "yellow",
+                      "value": 1
+                    },
+                    {
+                      "color": "red",
+                      "value": 5
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Sisa Hari"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Estimasi Sisa Hari"
+              },
+              {
+                "id": "unit",
+                "value": "d"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              },
+              {
+                "id": "custom.align",
+                "value": "center"
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "mode": "basic",
+                  "type": "color-background"
+                }
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "red",
+                      "value": null
+                    },
+                    {
+                      "color": "orange",
+                      "value": 7
+                    },
+                    {
+                      "color": "yellow",
+                      "value": 14
+                    },
+                    {
+                      "color": "green",
+                      "value": 30
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Server"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 320
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Aplikasi"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 180
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "application"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 180
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 11,
+        "w": 14,
+        "x": 0,
+        "y": 6
+      },
+      "id": 7,
+      "options": {
+        "cellHeight": "sm",
+        "footer": {
+          "countRows": false,
+          "enablePagination": true,
+          "fields": "",
+          "reducer": [
+            "sum"
+          ],
+          "show": false
+        },
+        "showHeader": true,
+        "sortBy": [
+          {
+            "desc": false,
+            "displayName": "Estimasi Sisa Hari"
+          },
+          {
+            "desc": true,
+            "displayName": "Terpakai %"
+          }
+        ]
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "(max by (server_id, mountpoint) (node_filesystem_size_bytes{fstype!~\"tmpfs|overlay|squashfs|devtmpfs|nsfs|ramfs\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}) or max by (server_id, mountpoint) (label_replace(windows_logical_disk_size_bytes{volume!~\"HarddiskVolume.*|_Total\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}, \"mountpoint\", \"$1\", \"volume\", \"(.*)\")))",
+          "format": "table",
+          "instant": true,
+          "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "(max by (server_id, mountpoint) (100 - (100 * node_filesystem_avail_bytes{fstype!~\"tmpfs|overlay|squashfs|devtmpfs|nsfs|ramfs\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"} / node_filesystem_size_bytes{fstype!~\"tmpfs|overlay|squashfs|devtmpfs|nsfs|ramfs\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"})) or max by (server_id, mountpoint) (label_replace(100 - (100 * windows_logical_disk_free_bytes{volume!~\"HarddiskVolume.*|_Total\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"} / windows_logical_disk_size_bytes{volume!~\"HarddiskVolume.*|_Total\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}), \"mountpoint\", \"$1\", \"volume\", \"(.*)\")))",
+          "format": "table",
+          "instant": true,
+          "refId": "B"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "(max by (server_id, mountpoint) ((-deriv(node_filesystem_avail_bytes{fstype!~\"tmpfs|overlay|squashfs|devtmpfs|nsfs|ramfs\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}[$lookback]) * 86400 / 1073741824) > 0) or max by (server_id, mountpoint) (label_replace((-deriv(windows_logical_disk_free_bytes{volume!~\"HarddiskVolume.*|_Total\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}[$lookback]) * 86400 / 1073741824) > 0, \"mountpoint\", \"$1\", \"volume\", \"(.*)\")))",
+          "format": "table",
+          "instant": true,
+          "refId": "C"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "(min by (server_id, mountpoint) (((node_filesystem_avail_bytes{fstype!~\"tmpfs|overlay|squashfs|devtmpfs|nsfs|ramfs\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"} / (-deriv(node_filesystem_avail_bytes{fstype!~\"tmpfs|overlay|squashfs|devtmpfs|nsfs|ramfs\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}[$lookback]) * 86400)) and (deriv(node_filesystem_avail_bytes{fstype!~\"tmpfs|overlay|squashfs|devtmpfs|nsfs|ramfs\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}[$lookback]) < -100) and ((node_filesystem_avail_bytes{fstype!~\"tmpfs|overlay|squashfs|devtmpfs|nsfs|ramfs\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"} / (-deriv(node_filesystem_avail_bytes{fstype!~\"tmpfs|overlay|squashfs|devtmpfs|nsfs|ramfs\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}[$lookback]) * 86400)) < 365))) or min by (server_id, mountpoint) (label_replace(((windows_logical_disk_free_bytes{volume!~\"HarddiskVolume.*|_Total\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"} / (-deriv(windows_logical_disk_free_bytes{volume!~\"HarddiskVolume.*|_Total\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}[$lookback]) * 86400)) and (deriv(windows_logical_disk_free_bytes{volume!~\"HarddiskVolume.*|_Total\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}[$lookback]) < -100) and ((windows_logical_disk_free_bytes{volume!~\"HarddiskVolume.*|_Total\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"} / (-deriv(windows_logical_disk_free_bytes{volume!~\"HarddiskVolume.*|_Total\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}[$lookback]) * 86400)) < 365)), \"mountpoint\", \"$1\", \"volume\", \"(.*)\")))",
+          "format": "table",
+          "instant": true,
+          "refId": "D"
+        }
+      ],
+      "title": "Prediksi Disk Penuh & Estimasi Sisa Hari (Basis $lookback)",
+      "transformations": [
+        {
+          "id": "merge",
+          "options": {}
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true
+            },
+            "indexByName": {
+              "Kapasitas": 2,
+              "Terpakai %": 3,
+              "Pertumbuhan GB/hari": 4,
+              "Sisa Hari": 5,
+              "Mountpoint": 1,
+              "Server": 0
+            },
+            "renameByName": {
+              "Value #A": "Kapasitas",
+              "Value #B": "Terpakai %",
+              "Value #C": "Pertumbuhan GB/hari",
+              "Value #D": "Sisa Hari",
+              "server_id": "Server",
+              "mountpoint": "Mountpoint"
+            }
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "description": "10 mountpoint/volume dengan laju pertumbuhan konsumsi disk tercepat (GB/hari) dalam $lookback terakhir.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "links": [
+            {
+              "targetBlank": false,
+              "title": "Buka Detail Server (${__field.labels.server_id})",
+              "url": "/d/lrt-infra-detail-server?var-server=${__field.labels.server_id}&${__url_time_range}"
+            }
+          ],
+          "min": 0,
+          "noValue": "0",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "yellow",
+                "value": 1
+              },
+              {
+                "color": "red",
+                "value": 5
+              }
+            ]
+          },
+          "unit": "short"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Server"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 320
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "server_id"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 320
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Aplikasi"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 180
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "application"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 180
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 11,
+        "w": 10,
+        "x": 14,
+        "y": 6
+      },
+      "id": 8,
+      "options": {
+        "displayMode": "gradient",
+        "maxVizHeight": 300,
+        "minVizHeight": 16,
+        "minVizWidth": 72,
+        "namePlacement": "left",
+        "orientation": "horizontal",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showUnfilled": true,
+        "sizing": "auto",
+        "valueMode": "color"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "topk(10, (max by (server_id, mountpoint) ((-deriv(node_filesystem_avail_bytes{fstype!~\"tmpfs|overlay|squashfs|devtmpfs|nsfs|ramfs\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}[$lookback]) * 86400 / 1073741824) > 0) or max by (server_id, mountpoint) (label_replace((-deriv(windows_logical_disk_free_bytes{volume!~\"HarddiskVolume.*|_Total\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}[$lookback]) * 86400 / 1073741824) > 0, \"mountpoint\", \"$1\", \"volume\", \"(.*)\"))))",
+          "instant": true,
+          "legendFormat": "{{server_id}} {{mountpoint}}",
+          "refId": "A"
+        }
+      ],
+      "title": "Top 10 Mountpoint Pertumbuhan Tercepat (GB/Hari)",
+      "type": "bargauge"
+    },
+    {
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 17
+      },
+      "id": 102,
+      "panels": [],
+      "title": "Klasifikasi Right-Sizing: Saturated vs Over-Provisioned",
+      "type": "row",
+      "options": {}
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "description": "Hanya menampilkan server yang mengalami tekanan kapasitas (P95 CPU > 75% ATAU P95 RAM > 80% ATAU Disk Max > 80%) selama $lookback.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "filterable": true,
+            "inspect": false
+          },
+          "noValue": "Tidak ada server saturated",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "text",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Server"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Server"
+              },
+              {
+                "id": "custom.width",
+                "value": 320
+              },
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "targetBlank": false,
+                    "title": "Buka Detail Server",
+                    "url": "/d/lrt-infra-detail-server?var-server=${__data.fields.server_id}&${__url_time_range}"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "vCPU"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "vCPU"
+              },
+              {
+                "id": "decimals",
+                "value": 0
+              },
+              {
+                "id": "custom.width",
+                "value": 65
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "RAM"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Total RAM"
+              },
+              {
+                "id": "unit",
+                "value": "bytes"
+              },
+              {
+                "id": "custom.width",
+                "value": 90
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "CPU Rata-rata %"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Avg CPU %"
+              },
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              },
+              {
+                "id": "custom.width",
+                "value": 85
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "CPU P95 %"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "P95 CPU %"
+              },
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "orange",
+                      "value": 75
+                    },
+                    {
+                      "color": "red",
+                      "value": 85
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "mode": "basic",
+                  "type": "color-background"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "RAM P95 %"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "P95 RAM %"
+              },
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "orange",
+                      "value": 80
+                    },
+                    {
+                      "color": "red",
+                      "value": 90
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "mode": "basic",
+                  "type": "color-background"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Disk Maks %"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Disk Max %"
+              },
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "orange",
+                      "value": 80
+                    },
+                    {
+                      "color": "red",
+                      "value": 90
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "mode": "basic",
+                  "type": "color-background"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Server"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 320
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Aplikasi"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 180
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "application"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 180
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 11,
+        "w": 12,
+        "x": 0,
+        "y": 18
+      },
+      "id": 9,
+      "options": {
+        "cellHeight": "sm",
+        "footer": {
+          "countRows": false,
+          "enablePagination": true,
+          "fields": "",
+          "reducer": [
+            "sum"
+          ],
+          "show": false
+        },
+        "showHeader": true,
+        "sortBy": [
+          {
+            "desc": true,
+            "displayName": "P95 RAM %"
+          },
+          {
+            "desc": true,
+            "displayName": "P95 CPU %"
+          }
+        ]
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "((count by (server_id, application, lokasi) (node_cpu_seconds_total{mode=\"idle\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}) or max by (server_id, application, lokasi) (windows_cs_logical_processors{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}))) and on(server_id, application, lokasi) (((quantile_over_time(0.95, (((100 * (1 - avg by (server_id, application, lokasi) (rate(node_cpu_seconds_total{mode=\"idle\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}[5m])))) or (100 * (1 - avg by (server_id, application, lokasi) (rate(windows_cpu_time_total{mode=\"idle\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}[5m]))))))[$lookback:1h])) > 75) or ((quantile_over_time(0.95, ((max by (server_id, application, lokasi) (100 * (1 - node_memory_MemAvailable_bytes{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"} / node_memory_MemTotal_bytes{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"})) or max by (server_id, application, lokasi) (100 * (1 - windows_memory_available_bytes{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"} / windows_cs_physical_memory_bytes{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}))))[$lookback:1h])) > 80) or (((max by (server_id, application, lokasi) (100 - (100 * node_filesystem_avail_bytes{fstype!~\"tmpfs|overlay|squashfs|devtmpfs|nsfs|ramfs\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"} / node_filesystem_size_bytes{fstype!~\"tmpfs|overlay|squashfs|devtmpfs|nsfs|ramfs\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"})) or max by (server_id, application, lokasi) (100 - (100 * windows_logical_disk_free_bytes{volume!~\"HarddiskVolume.*|_Total\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"} / windows_logical_disk_size_bytes{volume!~\"HarddiskVolume.*|_Total\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"})))) > 80))",
+          "format": "table",
+          "instant": true,
+          "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "((max by (server_id, application, lokasi) (node_memory_MemTotal_bytes{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}) or max by (server_id, application, lokasi) (windows_cs_physical_memory_bytes{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}))) and on(server_id, application, lokasi) (((quantile_over_time(0.95, (((100 * (1 - avg by (server_id, application, lokasi) (rate(node_cpu_seconds_total{mode=\"idle\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}[5m])))) or (100 * (1 - avg by (server_id, application, lokasi) (rate(windows_cpu_time_total{mode=\"idle\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}[5m]))))))[$lookback:1h])) > 75) or ((quantile_over_time(0.95, ((max by (server_id, application, lokasi) (100 * (1 - node_memory_MemAvailable_bytes{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"} / node_memory_MemTotal_bytes{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"})) or max by (server_id, application, lokasi) (100 * (1 - windows_memory_available_bytes{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"} / windows_cs_physical_memory_bytes{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}))))[$lookback:1h])) > 80) or (((max by (server_id, application, lokasi) (100 - (100 * node_filesystem_avail_bytes{fstype!~\"tmpfs|overlay|squashfs|devtmpfs|nsfs|ramfs\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"} / node_filesystem_size_bytes{fstype!~\"tmpfs|overlay|squashfs|devtmpfs|nsfs|ramfs\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"})) or max by (server_id, application, lokasi) (100 - (100 * windows_logical_disk_free_bytes{volume!~\"HarddiskVolume.*|_Total\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"} / windows_logical_disk_size_bytes{volume!~\"HarddiskVolume.*|_Total\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"})))) > 80))",
+          "format": "table",
+          "instant": true,
+          "refId": "B"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "(avg_over_time((((100 * (1 - avg by (server_id, application, lokasi) (rate(node_cpu_seconds_total{mode=\"idle\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}[5m])))) or (100 * (1 - avg by (server_id, application, lokasi) (rate(windows_cpu_time_total{mode=\"idle\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}[5m]))))))[$lookback:1h])) and on(server_id, application, lokasi) (((quantile_over_time(0.95, (((100 * (1 - avg by (server_id, application, lokasi) (rate(node_cpu_seconds_total{mode=\"idle\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}[5m])))) or (100 * (1 - avg by (server_id, application, lokasi) (rate(windows_cpu_time_total{mode=\"idle\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}[5m]))))))[$lookback:1h])) > 75) or ((quantile_over_time(0.95, ((max by (server_id, application, lokasi) (100 * (1 - node_memory_MemAvailable_bytes{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"} / node_memory_MemTotal_bytes{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"})) or max by (server_id, application, lokasi) (100 * (1 - windows_memory_available_bytes{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"} / windows_cs_physical_memory_bytes{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}))))[$lookback:1h])) > 80) or (((max by (server_id, application, lokasi) (100 - (100 * node_filesystem_avail_bytes{fstype!~\"tmpfs|overlay|squashfs|devtmpfs|nsfs|ramfs\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"} / node_filesystem_size_bytes{fstype!~\"tmpfs|overlay|squashfs|devtmpfs|nsfs|ramfs\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"})) or max by (server_id, application, lokasi) (100 - (100 * windows_logical_disk_free_bytes{volume!~\"HarddiskVolume.*|_Total\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"} / windows_logical_disk_size_bytes{volume!~\"HarddiskVolume.*|_Total\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"})))) > 80))",
+          "format": "table",
+          "instant": true,
+          "refId": "C"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "(quantile_over_time(0.95, (((100 * (1 - avg by (server_id, application, lokasi) (rate(node_cpu_seconds_total{mode=\"idle\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}[5m])))) or (100 * (1 - avg by (server_id, application, lokasi) (rate(windows_cpu_time_total{mode=\"idle\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}[5m]))))))[$lookback:1h])) and on(server_id, application, lokasi) (((quantile_over_time(0.95, (((100 * (1 - avg by (server_id, application, lokasi) (rate(node_cpu_seconds_total{mode=\"idle\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}[5m])))) or (100 * (1 - avg by (server_id, application, lokasi) (rate(windows_cpu_time_total{mode=\"idle\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}[5m]))))))[$lookback:1h])) > 75) or ((quantile_over_time(0.95, ((max by (server_id, application, lokasi) (100 * (1 - node_memory_MemAvailable_bytes{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"} / node_memory_MemTotal_bytes{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"})) or max by (server_id, application, lokasi) (100 * (1 - windows_memory_available_bytes{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"} / windows_cs_physical_memory_bytes{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}))))[$lookback:1h])) > 80) or (((max by (server_id, application, lokasi) (100 - (100 * node_filesystem_avail_bytes{fstype!~\"tmpfs|overlay|squashfs|devtmpfs|nsfs|ramfs\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"} / node_filesystem_size_bytes{fstype!~\"tmpfs|overlay|squashfs|devtmpfs|nsfs|ramfs\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"})) or max by (server_id, application, lokasi) (100 - (100 * windows_logical_disk_free_bytes{volume!~\"HarddiskVolume.*|_Total\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"} / windows_logical_disk_size_bytes{volume!~\"HarddiskVolume.*|_Total\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"})))) > 80))",
+          "format": "table",
+          "instant": true,
+          "refId": "D"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "(quantile_over_time(0.95, ((max by (server_id, application, lokasi) (100 * (1 - node_memory_MemAvailable_bytes{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"} / node_memory_MemTotal_bytes{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"})) or max by (server_id, application, lokasi) (100 * (1 - windows_memory_available_bytes{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"} / windows_cs_physical_memory_bytes{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}))))[$lookback:1h])) and on(server_id, application, lokasi) (((quantile_over_time(0.95, (((100 * (1 - avg by (server_id, application, lokasi) (rate(node_cpu_seconds_total{mode=\"idle\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}[5m])))) or (100 * (1 - avg by (server_id, application, lokasi) (rate(windows_cpu_time_total{mode=\"idle\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}[5m]))))))[$lookback:1h])) > 75) or ((quantile_over_time(0.95, ((max by (server_id, application, lokasi) (100 * (1 - node_memory_MemAvailable_bytes{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"} / node_memory_MemTotal_bytes{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"})) or max by (server_id, application, lokasi) (100 * (1 - windows_memory_available_bytes{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"} / windows_cs_physical_memory_bytes{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}))))[$lookback:1h])) > 80) or (((max by (server_id, application, lokasi) (100 - (100 * node_filesystem_avail_bytes{fstype!~\"tmpfs|overlay|squashfs|devtmpfs|nsfs|ramfs\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"} / node_filesystem_size_bytes{fstype!~\"tmpfs|overlay|squashfs|devtmpfs|nsfs|ramfs\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"})) or max by (server_id, application, lokasi) (100 - (100 * windows_logical_disk_free_bytes{volume!~\"HarddiskVolume.*|_Total\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"} / windows_logical_disk_size_bytes{volume!~\"HarddiskVolume.*|_Total\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"})))) > 80))",
+          "format": "table",
+          "instant": true,
+          "refId": "E"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "((max by (server_id, application, lokasi) (100 - (100 * node_filesystem_avail_bytes{fstype!~\"tmpfs|overlay|squashfs|devtmpfs|nsfs|ramfs\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"} / node_filesystem_size_bytes{fstype!~\"tmpfs|overlay|squashfs|devtmpfs|nsfs|ramfs\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"})) or max by (server_id, application, lokasi) (100 - (100 * windows_logical_disk_free_bytes{volume!~\"HarddiskVolume.*|_Total\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"} / windows_logical_disk_size_bytes{volume!~\"HarddiskVolume.*|_Total\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"})))) and on(server_id, application, lokasi) (((quantile_over_time(0.95, (((100 * (1 - avg by (server_id, application, lokasi) (rate(node_cpu_seconds_total{mode=\"idle\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}[5m])))) or (100 * (1 - avg by (server_id, application, lokasi) (rate(windows_cpu_time_total{mode=\"idle\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}[5m]))))))[$lookback:1h])) > 75) or ((quantile_over_time(0.95, ((max by (server_id, application, lokasi) (100 * (1 - node_memory_MemAvailable_bytes{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"} / node_memory_MemTotal_bytes{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"})) or max by (server_id, application, lokasi) (100 * (1 - windows_memory_available_bytes{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"} / windows_cs_physical_memory_bytes{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}))))[$lookback:1h])) > 80) or (((max by (server_id, application, lokasi) (100 - (100 * node_filesystem_avail_bytes{fstype!~\"tmpfs|overlay|squashfs|devtmpfs|nsfs|ramfs\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"} / node_filesystem_size_bytes{fstype!~\"tmpfs|overlay|squashfs|devtmpfs|nsfs|ramfs\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"})) or max by (server_id, application, lokasi) (100 - (100 * windows_logical_disk_free_bytes{volume!~\"HarddiskVolume.*|_Total\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"} / windows_logical_disk_size_bytes{volume!~\"HarddiskVolume.*|_Total\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"})))) > 80))",
+          "format": "table",
+          "instant": true,
+          "refId": "F"
+        }
+      ],
+      "title": "Kandidat Upgrade / Saturated ($lookback)",
+      "transformations": [
+        {
+          "id": "merge",
+          "options": {}
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true
+            },
+            "indexByName": {
+              "vCPU": 3,
+              "RAM": 4,
+              "CPU Rata-rata %": 5,
+              "CPU P95 %": 6,
+              "RAM P95 %": 7,
+              "Disk Maks %": 8,
+              "application": 1,
+              "lokasi": 2,
+              "Server": 0
+            },
+            "renameByName": {
+              "application": "Aplikasi",
+              "lokasi": "Lokasi",
+              "Value #A": "vCPU",
+              "Value #B": "RAM",
+              "Value #C": "CPU Rata-rata %",
+              "Value #D": "CPU P95 %",
+              "Value #E": "RAM P95 %",
+              "Value #F": "Disk Maks %",
+              "server_id": "Server"
+            }
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "description": "Hanya menampilkan server online dengan P95 CPU di bawah 20% dan P95 RAM di bawah 35% selama $lookback.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "filterable": true,
+            "inspect": false
+          },
+          "noValue": "Tidak ada kandidat over-provisioned",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "text",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Server"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Server"
+              },
+              {
+                "id": "custom.width",
+                "value": 320
+              },
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "targetBlank": false,
+                    "title": "Buka Detail Server",
+                    "url": "/d/lrt-infra-detail-server?var-server=${__data.fields.server_id}&${__url_time_range}"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "vCPU"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "vCPU"
+              },
+              {
+                "id": "decimals",
+                "value": 0
+              },
+              {
+                "id": "custom.width",
+                "value": 65
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "RAM"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Total RAM"
+              },
+              {
+                "id": "unit",
+                "value": "bytes"
+              },
+              {
+                "id": "custom.width",
+                "value": 95
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "CPU Rata-rata %"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Avg CPU %"
+              },
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "CPU P95 %"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "P95 CPU %"
+              },
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "blue",
+                      "value": null
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "mode": "basic",
+                  "type": "color-background"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "RAM Rata-rata %"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Avg RAM %"
+              },
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "RAM P95 %"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "P95 RAM %"
+              },
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "blue",
+                      "value": null
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "mode": "basic",
+                  "type": "color-background"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Server"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 320
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Aplikasi"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 180
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "application"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 180
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 11,
+        "w": 12,
+        "x": 12,
+        "y": 18
+      },
+      "id": 10,
+      "options": {
+        "cellHeight": "sm",
+        "footer": {
+          "countRows": false,
+          "enablePagination": true,
+          "fields": "",
+          "reducer": [
+            "sum"
+          ],
+          "show": false
+        },
+        "showHeader": true,
+        "sortBy": [
+          {
+            "desc": true,
+            "displayName": "Total RAM"
+          }
+        ]
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "((count by (server_id, application, lokasi) (node_cpu_seconds_total{mode=\"idle\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}) or max by (server_id, application, lokasi) (windows_cs_logical_processors{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}))) and on(server_id, application, lokasi) ((((quantile_over_time(0.95, (((100 * (1 - avg by (server_id, application, lokasi) (rate(node_cpu_seconds_total{mode=\"idle\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}[5m])))) or (100 * (1 - avg by (server_id, application, lokasi) (rate(windows_cpu_time_total{mode=\"idle\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}[5m]))))))[$lookback:1h])) < 20) and on(server_id, application, lokasi) ((quantile_over_time(0.95, ((max by (server_id, application, lokasi) (100 * (1 - node_memory_MemAvailable_bytes{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"} / node_memory_MemTotal_bytes{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"})) or max by (server_id, application, lokasi) (100 * (1 - windows_memory_available_bytes{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"} / windows_cs_physical_memory_bytes{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}))))[$lookback:1h])) < 35)) and on(server_id, application, lokasi) (max by (server_id, application, lokasi) (up{job=~\"node|windows\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"} == 1)))",
+          "format": "table",
+          "instant": true,
+          "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "((max by (server_id, application, lokasi) (node_memory_MemTotal_bytes{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}) or max by (server_id, application, lokasi) (windows_cs_physical_memory_bytes{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}))) and on(server_id, application, lokasi) ((((quantile_over_time(0.95, (((100 * (1 - avg by (server_id, application, lokasi) (rate(node_cpu_seconds_total{mode=\"idle\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}[5m])))) or (100 * (1 - avg by (server_id, application, lokasi) (rate(windows_cpu_time_total{mode=\"idle\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}[5m]))))))[$lookback:1h])) < 20) and on(server_id, application, lokasi) ((quantile_over_time(0.95, ((max by (server_id, application, lokasi) (100 * (1 - node_memory_MemAvailable_bytes{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"} / node_memory_MemTotal_bytes{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"})) or max by (server_id, application, lokasi) (100 * (1 - windows_memory_available_bytes{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"} / windows_cs_physical_memory_bytes{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}))))[$lookback:1h])) < 35)) and on(server_id, application, lokasi) (max by (server_id, application, lokasi) (up{job=~\"node|windows\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"} == 1)))",
+          "format": "table",
+          "instant": true,
+          "refId": "B"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "(avg_over_time((((100 * (1 - avg by (server_id, application, lokasi) (rate(node_cpu_seconds_total{mode=\"idle\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}[5m])))) or (100 * (1 - avg by (server_id, application, lokasi) (rate(windows_cpu_time_total{mode=\"idle\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}[5m]))))))[$lookback:1h])) and on(server_id, application, lokasi) ((((quantile_over_time(0.95, (((100 * (1 - avg by (server_id, application, lokasi) (rate(node_cpu_seconds_total{mode=\"idle\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}[5m])))) or (100 * (1 - avg by (server_id, application, lokasi) (rate(windows_cpu_time_total{mode=\"idle\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}[5m]))))))[$lookback:1h])) < 20) and on(server_id, application, lokasi) ((quantile_over_time(0.95, ((max by (server_id, application, lokasi) (100 * (1 - node_memory_MemAvailable_bytes{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"} / node_memory_MemTotal_bytes{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"})) or max by (server_id, application, lokasi) (100 * (1 - windows_memory_available_bytes{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"} / windows_cs_physical_memory_bytes{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}))))[$lookback:1h])) < 35)) and on(server_id, application, lokasi) (max by (server_id, application, lokasi) (up{job=~\"node|windows\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"} == 1)))",
+          "format": "table",
+          "instant": true,
+          "refId": "C"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "(quantile_over_time(0.95, (((100 * (1 - avg by (server_id, application, lokasi) (rate(node_cpu_seconds_total{mode=\"idle\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}[5m])))) or (100 * (1 - avg by (server_id, application, lokasi) (rate(windows_cpu_time_total{mode=\"idle\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}[5m]))))))[$lookback:1h])) and on(server_id, application, lokasi) ((((quantile_over_time(0.95, (((100 * (1 - avg by (server_id, application, lokasi) (rate(node_cpu_seconds_total{mode=\"idle\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}[5m])))) or (100 * (1 - avg by (server_id, application, lokasi) (rate(windows_cpu_time_total{mode=\"idle\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}[5m]))))))[$lookback:1h])) < 20) and on(server_id, application, lokasi) ((quantile_over_time(0.95, ((max by (server_id, application, lokasi) (100 * (1 - node_memory_MemAvailable_bytes{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"} / node_memory_MemTotal_bytes{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"})) or max by (server_id, application, lokasi) (100 * (1 - windows_memory_available_bytes{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"} / windows_cs_physical_memory_bytes{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}))))[$lookback:1h])) < 35)) and on(server_id, application, lokasi) (max by (server_id, application, lokasi) (up{job=~\"node|windows\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"} == 1)))",
+          "format": "table",
+          "instant": true,
+          "refId": "D"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "(avg_over_time(((max by (server_id, application, lokasi) (100 * (1 - node_memory_MemAvailable_bytes{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"} / node_memory_MemTotal_bytes{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"})) or max by (server_id, application, lokasi) (100 * (1 - windows_memory_available_bytes{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"} / windows_cs_physical_memory_bytes{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}))))[$lookback:1h])) and on(server_id, application, lokasi) ((((quantile_over_time(0.95, (((100 * (1 - avg by (server_id, application, lokasi) (rate(node_cpu_seconds_total{mode=\"idle\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}[5m])))) or (100 * (1 - avg by (server_id, application, lokasi) (rate(windows_cpu_time_total{mode=\"idle\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}[5m]))))))[$lookback:1h])) < 20) and on(server_id, application, lokasi) ((quantile_over_time(0.95, ((max by (server_id, application, lokasi) (100 * (1 - node_memory_MemAvailable_bytes{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"} / node_memory_MemTotal_bytes{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"})) or max by (server_id, application, lokasi) (100 * (1 - windows_memory_available_bytes{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"} / windows_cs_physical_memory_bytes{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}))))[$lookback:1h])) < 35)) and on(server_id, application, lokasi) (max by (server_id, application, lokasi) (up{job=~\"node|windows\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"} == 1)))",
+          "format": "table",
+          "instant": true,
+          "refId": "E"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "(quantile_over_time(0.95, ((max by (server_id, application, lokasi) (100 * (1 - node_memory_MemAvailable_bytes{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"} / node_memory_MemTotal_bytes{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"})) or max by (server_id, application, lokasi) (100 * (1 - windows_memory_available_bytes{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"} / windows_cs_physical_memory_bytes{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}))))[$lookback:1h])) and on(server_id, application, lokasi) ((((quantile_over_time(0.95, (((100 * (1 - avg by (server_id, application, lokasi) (rate(node_cpu_seconds_total{mode=\"idle\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}[5m])))) or (100 * (1 - avg by (server_id, application, lokasi) (rate(windows_cpu_time_total{mode=\"idle\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}[5m]))))))[$lookback:1h])) < 20) and on(server_id, application, lokasi) ((quantile_over_time(0.95, ((max by (server_id, application, lokasi) (100 * (1 - node_memory_MemAvailable_bytes{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"} / node_memory_MemTotal_bytes{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"})) or max by (server_id, application, lokasi) (100 * (1 - windows_memory_available_bytes{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"} / windows_cs_physical_memory_bytes{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}))))[$lookback:1h])) < 35)) and on(server_id, application, lokasi) (max by (server_id, application, lokasi) (up{job=~\"node|windows\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"} == 1)))",
+          "format": "table",
+          "instant": true,
+          "refId": "F"
+        }
+      ],
+      "title": "Kandidat Right-Sizing / Over-Provisioned ($lookback)",
+      "transformations": [
+        {
+          "id": "merge",
+          "options": {}
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true
+            },
+            "indexByName": {
+              "vCPU": 3,
+              "RAM": 4,
+              "CPU Rata-rata %": 5,
+              "CPU P95 %": 6,
+              "RAM Rata-rata %": 7,
+              "RAM P95 %": 8,
+              "application": 1,
+              "lokasi": 2,
+              "Server": 0
+            },
+            "renameByName": {
+              "application": "Aplikasi",
+              "lokasi": "Lokasi",
+              "Value #A": "vCPU",
+              "Value #B": "RAM",
+              "Value #C": "CPU Rata-rata %",
+              "Value #D": "CPU P95 %",
+              "Value #E": "RAM Rata-rata %",
+              "Value #F": "RAM P95 %",
+              "server_id": "Server"
+            }
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 29
+      },
+      "id": 103,
+      "panels": [],
+      "title": "Tren Pertumbuhan Resource Top 5",
+      "type": "row",
+      "options": {}
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "description": "Tren historis 5 mountpoint/volume paling penuh (garis batas 85% & 95%). Klik seri untuk Detail Server.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisBorderShow": false,
+            "drawStyle": "line",
+            "fillOpacity": 12,
+            "lineWidth": 2,
+            "pointSize": 5,
+            "showPoints": "never",
+            "spanNulls": true,
+            "thresholdsStyle": {
+              "mode": "dashed"
+            }
+          },
+          "links": [
+            {
+              "targetBlank": false,
+              "title": "Buka Detail Server (${__field.labels.server_id})",
+              "url": "/d/lrt-infra-detail-server?var-server=${__field.labels.server_id}&${__url_time_range}"
+            }
+          ],
+          "max": 100,
+          "min": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 85
+              },
+              {
+                "color": "red",
+                "value": 95
+              }
+            ]
+          },
+          "unit": "percent"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 12,
+        "x": 0,
+        "y": 30
+      },
+      "id": 11,
+      "options": {
+        "legend": {
+          "calcs": [
+            "lastNotNull",
+            "mean",
+            "max"
+          ],
+          "displayMode": "table",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "topk(5, (max by (server_id, mountpoint) (100 - (100 * node_filesystem_avail_bytes{fstype!~\"tmpfs|overlay|squashfs|devtmpfs|nsfs|ramfs\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"} / node_filesystem_size_bytes{fstype!~\"tmpfs|overlay|squashfs|devtmpfs|nsfs|ramfs\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"})) or max by (server_id, mountpoint) (label_replace(100 - (100 * windows_logical_disk_free_bytes{volume!~\"HarddiskVolume.*|_Total\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"} / windows_logical_disk_size_bytes{volume!~\"HarddiskVolume.*|_Total\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}), \"mountpoint\", \"$1\", \"volume\", \"(.*)\"))))",
+          "legendFormat": "{{server_id}} {{mountpoint}}",
+          "refId": "A"
+        }
+      ],
+      "title": "Tren Disk Usage — Top 5 Mountpoint Paling Penuh (%)",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "description": "Tren historis 5 server dengan penggunaan memori tertinggi (garis batas 85%). Klik seri untuk Detail Server.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisBorderShow": false,
+            "drawStyle": "line",
+            "fillOpacity": 12,
+            "lineWidth": 2,
+            "pointSize": 5,
+            "showPoints": "never",
+            "spanNulls": true,
+            "thresholdsStyle": {
+              "mode": "dashed"
+            }
+          },
+          "links": [
+            {
+              "targetBlank": false,
+              "title": "Buka Detail Server (${__field.labels.server_id})",
+              "url": "/d/lrt-infra-detail-server?var-server=${__field.labels.server_id}&${__url_time_range}"
+            }
+          ],
+          "max": 100,
+          "min": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 85
+              }
+            ]
+          },
+          "unit": "percent"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 12,
+        "x": 12,
+        "y": 30
+      },
+      "id": 12,
+      "options": {
+        "legend": {
+          "calcs": [
+            "lastNotNull",
+            "mean",
+            "max"
+          ],
+          "displayMode": "table",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "topk(5, max by (server_id) ((max by (server_id, application, lokasi) (100 * (1 - node_memory_MemAvailable_bytes{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"} / node_memory_MemTotal_bytes{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"})) or max by (server_id, application, lokasi) (100 * (1 - windows_memory_available_bytes{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"} / windows_cs_physical_memory_bytes{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"})))))",
+          "legendFormat": "{{server_id}}",
+          "refId": "A"
+        }
+      ],
+      "title": "Tren Memory Usage — Top 5 Server Tertinggi (%)",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "description": "Tren historis 5 server dengan utilisasi CPU tertinggi (garis batas 80%). Klik seri untuk Detail Server.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisBorderShow": false,
+            "drawStyle": "line",
+            "fillOpacity": 12,
+            "lineWidth": 2,
+            "pointSize": 5,
+            "showPoints": "never",
+            "spanNulls": true,
+            "thresholdsStyle": {
+              "mode": "dashed"
+            }
+          },
+          "links": [
+            {
+              "targetBlank": false,
+              "title": "Buka Detail Server (${__field.labels.server_id})",
+              "url": "/d/lrt-infra-detail-server?var-server=${__field.labels.server_id}&${__url_time_range}"
+            }
+          ],
+          "max": 100,
+          "min": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          },
+          "unit": "percent"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 12,
+        "x": 0,
+        "y": 39
+      },
+      "id": 13,
+      "options": {
+        "legend": {
+          "calcs": [
+            "lastNotNull",
+            "mean",
+            "max"
+          ],
+          "displayMode": "table",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "topk(5, max by (server_id) (((100 * (1 - avg by (server_id, application, lokasi) (rate(node_cpu_seconds_total{mode=\"idle\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}[5m])))) or (100 * (1 - avg by (server_id, application, lokasi) (rate(windows_cpu_time_total{mode=\"idle\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}[5m])))))))",
+          "legendFormat": "{{server_id}}",
+          "refId": "A"
+        }
+      ],
+      "title": "Tren CPU Usage — Top 5 Server Tertinggi (%)",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "description": "Tren rasio Load Average 1 menit per vCPU pada 5 host Linux tersibuk (garis batas 1.0 & 2.0).",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisBorderShow": false,
+            "drawStyle": "line",
+            "fillOpacity": 12,
+            "lineWidth": 2,
+            "pointSize": 5,
+            "showPoints": "never",
+            "spanNulls": true,
+            "thresholdsStyle": {
+              "mode": "dashed"
+            }
+          },
+          "links": [
+            {
+              "targetBlank": false,
+              "title": "Buka Detail Server (${__field.labels.server_id})",
+              "url": "/d/lrt-infra-detail-server?var-server=${__field.labels.server_id}&${__url_time_range}"
+            }
+          ],
+          "min": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "yellow",
+                "value": 1
+              },
+              {
+                "color": "red",
+                "value": 2
+              }
+            ]
+          },
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 12,
+        "x": 12,
+        "y": 39
+      },
+      "id": 14,
+      "options": {
+        "legend": {
+          "calcs": [
+            "lastNotNull",
+            "mean",
+            "max"
+          ],
+          "displayMode": "table",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "topk(5, max by (server_id) (node_load1{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"} / count by (server_id) (node_cpu_seconds_total{mode=\"idle\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"})))",
+          "legendFormat": "{{server_id}}",
+          "refId": "A"
+        }
+      ],
+      "title": "Tren Load Ratio Linux (Load1 / vCPU) — Top 5 Server Tertinggi",
+      "type": "timeseries"
+    },
+    {
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 48
+      },
+      "id": 104,
+      "panels": [],
+      "title": "Rekap Alokasi & Kapasitas Fleet per Dimensi",
+      "type": "row",
+      "options": {}
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "description": "Rekapitulasi jumlah server, alokasi vCPU/RAM/Storage, serta rata-rata utilisasi selama $lookback per lokasi.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "filterable": true,
+            "inspect": false
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "text",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Lokasi"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Lokasi"
+              },
+              {
+                "id": "custom.width",
+                "value": 160
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Jumlah Server"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Jml Server"
+              },
+              {
+                "id": "unit",
+                "value": "short"
+              },
+              {
+                "id": "decimals",
+                "value": 0
+              },
+              {
+                "id": "custom.width",
+                "value": 90
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "vCPU"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Total vCPU"
+              },
+              {
+                "id": "unit",
+                "value": "short"
+              },
+              {
+                "id": "decimals",
+                "value": 0
+              },
+              {
+                "id": "custom.width",
+                "value": 90
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "RAM"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Total RAM"
+              },
+              {
+                "id": "unit",
+                "value": "bytes"
+              },
+              {
+                "id": "custom.width",
+                "value": 100
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "CPU Rata-rata %"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Avg CPU %"
+              },
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "yellow",
+                      "value": 65
+                    },
+                    {
+                      "color": "red",
+                      "value": 80
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "mode": "basic",
+                  "type": "color-background"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "RAM Rata-rata %"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Avg RAM %"
+              },
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "yellow",
+                      "value": 75
+                    },
+                    {
+                      "color": "red",
+                      "value": 85
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "mode": "basic",
+                  "type": "color-background"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Storage"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Total Storage"
+              },
+              {
+                "id": "unit",
+                "value": "bytes"
+              },
+              {
+                "id": "custom.width",
+                "value": 110
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Storage Terpakai"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Storage %"
+              },
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              },
+              {
+                "id": "min",
+                "value": 0
+              },
+              {
+                "id": "max",
+                "value": 100
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "yellow",
+                      "value": 75
+                    },
+                    {
+                      "color": "red",
+                      "value": 85
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "mode": "gradient",
+                  "type": "gauge"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Server"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 320
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "server_id"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 320
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Aplikasi"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 180
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "application"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 180
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 10,
+        "w": 12,
+        "x": 0,
+        "y": 49
+      },
+      "id": 15,
+      "options": {
+        "cellHeight": "sm",
+        "footer": {
+          "countRows": false,
+          "enablePagination": true,
+          "fields": "",
+          "reducer": [
+            "sum"
+          ],
+          "show": false
+        },
+        "showHeader": true,
+        "sortBy": [
+          {
+            "desc": true,
+            "displayName": "Total RAM"
+          }
+        ]
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "count by (lokasi) (max by (server_id, lokasi) (up{job=~\"node|windows\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}))",
+          "format": "table",
+          "instant": true,
+          "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "sum by (lokasi) ((count by (server_id, application, lokasi) (node_cpu_seconds_total{mode=\"idle\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}) or max by (server_id, application, lokasi) (windows_cs_logical_processors{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"})))",
+          "format": "table",
+          "instant": true,
+          "refId": "B"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "sum by (lokasi) ((max by (server_id, application, lokasi) (node_memory_MemTotal_bytes{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}) or max by (server_id, application, lokasi) (windows_cs_physical_memory_bytes{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"})))",
+          "format": "table",
+          "instant": true,
+          "refId": "C"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "avg by (lokasi) (avg_over_time((((100 * (1 - avg by (server_id, application, lokasi) (rate(node_cpu_seconds_total{mode=\"idle\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}[5m])))) or (100 * (1 - avg by (server_id, application, lokasi) (rate(windows_cpu_time_total{mode=\"idle\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}[5m]))))))[$lookback:1h]))",
+          "format": "table",
+          "instant": true,
+          "refId": "D"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "avg by (lokasi) (avg_over_time(((max by (server_id, application, lokasi) (100 * (1 - node_memory_MemAvailable_bytes{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"} / node_memory_MemTotal_bytes{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"})) or max by (server_id, application, lokasi) (100 * (1 - windows_memory_available_bytes{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"} / windows_cs_physical_memory_bytes{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}))))[$lookback:1h]))",
+          "format": "table",
+          "instant": true,
+          "refId": "E"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "sum by (lokasi) (max by (server_id, lokasi, mountpoint) (node_filesystem_size_bytes{fstype!~\"tmpfs|overlay|squashfs|devtmpfs|nsfs|ramfs\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}) or max by (server_id, lokasi, mountpoint) (label_replace(windows_logical_disk_size_bytes{volume!~\"HarddiskVolume.*|_Total\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}, \"mountpoint\", \"$1\", \"volume\", \"(.*)\")))",
+          "format": "table",
+          "instant": true,
+          "refId": "F"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "(1 - (sum by (lokasi) (max by (server_id, lokasi, mountpoint) (node_filesystem_avail_bytes{fstype!~\"tmpfs|overlay|squashfs|devtmpfs|nsfs|ramfs\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}) or max by (server_id, lokasi, mountpoint) (label_replace(windows_logical_disk_free_bytes{volume!~\"HarddiskVolume.*|_Total\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}, \"mountpoint\", \"$1\", \"volume\", \"(.*)\"))) / sum by (lokasi) (max by (server_id, lokasi, mountpoint) (node_filesystem_size_bytes{fstype!~\"tmpfs|overlay|squashfs|devtmpfs|nsfs|ramfs\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}) or max by (server_id, lokasi, mountpoint) (label_replace(windows_logical_disk_size_bytes{volume!~\"HarddiskVolume.*|_Total\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}, \"mountpoint\", \"$1\", \"volume\", \"(.*)\"))))) * 100",
+          "format": "table",
+          "instant": true,
+          "refId": "G"
+        }
+      ],
+      "title": "Rekap Kapasitas per Lokasi",
+      "transformations": [
+        {
+          "id": "merge",
+          "options": {}
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true
+            },
+            "indexByName": {
+              "Jumlah Server": 1,
+              "vCPU": 2,
+              "RAM": 3,
+              "CPU Rata-rata %": 4,
+              "RAM Rata-rata %": 5,
+              "Storage": 6,
+              "Storage Terpakai": 7,
+              "Lokasi": 0
+            },
+            "renameByName": {
+              "Value #A": "Jumlah Server",
+              "Value #B": "vCPU",
+              "Value #C": "RAM",
+              "Value #D": "CPU Rata-rata %",
+              "Value #E": "RAM Rata-rata %",
+              "Value #F": "Storage",
+              "Value #G": "Storage Terpakai",
+              "lokasi": "Lokasi"
+            }
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "description": "Rekapitulasi jumlah server, alokasi vCPU/RAM/Storage, serta rata-rata utilisasi selama $lookback per aplikasi.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "filterable": true,
+            "inspect": false
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "text",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Aplikasi"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Aplikasi"
+              },
+              {
+                "id": "custom.width",
+                "value": 180
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Jumlah Server"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Jml Server"
+              },
+              {
+                "id": "unit",
+                "value": "short"
+              },
+              {
+                "id": "decimals",
+                "value": 0
+              },
+              {
+                "id": "custom.width",
+                "value": 90
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "vCPU"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Total vCPU"
+              },
+              {
+                "id": "unit",
+                "value": "short"
+              },
+              {
+                "id": "decimals",
+                "value": 0
+              },
+              {
+                "id": "custom.width",
+                "value": 90
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "RAM"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Total RAM"
+              },
+              {
+                "id": "unit",
+                "value": "bytes"
+              },
+              {
+                "id": "custom.width",
+                "value": 100
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "CPU Rata-rata %"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Avg CPU %"
+              },
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "yellow",
+                      "value": 65
+                    },
+                    {
+                      "color": "red",
+                      "value": 80
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "mode": "basic",
+                  "type": "color-background"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "RAM Rata-rata %"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Avg RAM %"
+              },
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "yellow",
+                      "value": 75
+                    },
+                    {
+                      "color": "red",
+                      "value": 85
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "mode": "basic",
+                  "type": "color-background"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Storage"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Total Storage"
+              },
+              {
+                "id": "unit",
+                "value": "bytes"
+              },
+              {
+                "id": "custom.width",
+                "value": 110
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Storage Terpakai"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Storage %"
+              },
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              },
+              {
+                "id": "min",
+                "value": 0
+              },
+              {
+                "id": "max",
+                "value": 100
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "yellow",
+                      "value": 75
+                    },
+                    {
+                      "color": "red",
+                      "value": 85
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "mode": "gradient",
+                  "type": "gauge"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Server"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 320
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "server_id"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 320
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Aplikasi"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 180
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 10,
+        "w": 12,
+        "x": 12,
+        "y": 49
+      },
+      "id": 16,
+      "options": {
+        "cellHeight": "sm",
+        "footer": {
+          "countRows": false,
+          "enablePagination": true,
+          "fields": "",
+          "reducer": [
+            "sum"
+          ],
+          "show": false
+        },
+        "showHeader": true,
+        "sortBy": [
+          {
+            "desc": true,
+            "displayName": "Total RAM"
+          }
+        ]
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "count by (application) (max by (server_id, application) (up{job=~\"node|windows\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}))",
+          "format": "table",
+          "instant": true,
+          "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "sum by (application) ((count by (server_id, application, lokasi) (node_cpu_seconds_total{mode=\"idle\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}) or max by (server_id, application, lokasi) (windows_cs_logical_processors{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"})))",
+          "format": "table",
+          "instant": true,
+          "refId": "B"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "sum by (application) ((max by (server_id, application, lokasi) (node_memory_MemTotal_bytes{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}) or max by (server_id, application, lokasi) (windows_cs_physical_memory_bytes{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"})))",
+          "format": "table",
+          "instant": true,
+          "refId": "C"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "avg by (application) (avg_over_time((((100 * (1 - avg by (server_id, application, lokasi) (rate(node_cpu_seconds_total{mode=\"idle\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}[5m])))) or (100 * (1 - avg by (server_id, application, lokasi) (rate(windows_cpu_time_total{mode=\"idle\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}[5m]))))))[$lookback:1h]))",
+          "format": "table",
+          "instant": true,
+          "refId": "D"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "avg by (application) (avg_over_time(((max by (server_id, application, lokasi) (100 * (1 - node_memory_MemAvailable_bytes{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"} / node_memory_MemTotal_bytes{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"})) or max by (server_id, application, lokasi) (100 * (1 - windows_memory_available_bytes{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"} / windows_cs_physical_memory_bytes{lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}))))[$lookback:1h]))",
+          "format": "table",
+          "instant": true,
+          "refId": "E"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "sum by (application) (max by (server_id, application, mountpoint) (node_filesystem_size_bytes{fstype!~\"tmpfs|overlay|squashfs|devtmpfs|nsfs|ramfs\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}) or max by (server_id, application, mountpoint) (label_replace(windows_logical_disk_size_bytes{volume!~\"HarddiskVolume.*|_Total\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}, \"mountpoint\", \"$1\", \"volume\", \"(.*)\")))",
+          "format": "table",
+          "instant": true,
+          "refId": "F"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "(1 - (sum by (application) (max by (server_id, application, mountpoint) (node_filesystem_avail_bytes{fstype!~\"tmpfs|overlay|squashfs|devtmpfs|nsfs|ramfs\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}) or max by (server_id, application, mountpoint) (label_replace(windows_logical_disk_free_bytes{volume!~\"HarddiskVolume.*|_Total\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}, \"mountpoint\", \"$1\", \"volume\", \"(.*)\"))) / sum by (application) (max by (server_id, application, mountpoint) (node_filesystem_size_bytes{fstype!~\"tmpfs|overlay|squashfs|devtmpfs|nsfs|ramfs\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}) or max by (server_id, application, mountpoint) (label_replace(windows_logical_disk_size_bytes{volume!~\"HarddiskVolume.*|_Total\", lokasi=~\"$lokasi\", application=~\"$application\", server_id=~\"$server\"}, \"mountpoint\", \"$1\", \"volume\", \"(.*)\"))))) * 100",
+          "format": "table",
+          "instant": true,
+          "refId": "G"
+        }
+      ],
+      "title": "Rekap Kapasitas per Aplikasi",
+      "transformations": [
+        {
+          "id": "merge",
+          "options": {}
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true
+            },
+            "indexByName": {
+              "Jumlah Server": 1,
+              "vCPU": 2,
+              "RAM": 3,
+              "CPU Rata-rata %": 4,
+              "RAM Rata-rata %": 5,
+              "Storage": 6,
+              "Storage Terpakai": 7,
+              "Aplikasi": 0
+            },
+            "renameByName": {
+              "Value #A": "Jumlah Server",
+              "Value #B": "vCPU",
+              "Value #C": "RAM",
+              "Value #D": "CPU Rata-rata %",
+              "Value #E": "RAM Rata-rata %",
+              "Value #F": "Storage",
+              "Value #G": "Storage Terpakai",
+              "application": "Aplikasi"
+            }
+          }
+        }
+      ],
+      "type": "table"
+    }
+  ],
+  "refresh": "5m",
+  "schemaVersion": 39,
+  "tags": [
+    "infra-baru",
+    "lrt-jabodebek",
+    "capacity-planning"
+  ],
+  "templating": {
+    "list": [
+      {
+        "allValue": ".*",
+        "current": {
+          "selected": false,
+          "text": "All",
+          "value": "$__all"
+        },
+        "datasource": {
+          "type": "prometheus",
+          "uid": "prometheus"
+        },
+        "definition": "label_values(up{job=~\"node|windows\"}, lokasi)",
+        "hide": 0,
+        "includeAll": true,
+        "label": "Lokasi",
+        "multi": true,
+        "name": "lokasi",
+        "options": [],
+        "query": {
+          "qryType": 1,
+          "query": "label_values(up{job=~\"node|windows\"}, lokasi)",
+          "refId": "PrometheusVariableQueryEditor-VariableQuery"
+        },
+        "refresh": 2,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 1,
+        "type": "query"
+      },
+      {
+        "allValue": ".*",
+        "current": {
+          "selected": false,
+          "text": "All",
+          "value": "$__all"
+        },
+        "datasource": {
+          "type": "prometheus",
+          "uid": "prometheus"
+        },
+        "definition": "label_values(up{job=~\"node|windows\", lokasi=~\"$lokasi\"}, application)",
+        "hide": 0,
+        "includeAll": true,
+        "label": "Aplikasi",
+        "multi": true,
+        "name": "application",
+        "options": [],
+        "query": {
+          "qryType": 1,
+          "query": "label_values(up{job=~\"node|windows\", lokasi=~\"$lokasi\"}, application)",
+          "refId": "PrometheusVariableQueryEditor-VariableQuery"
+        },
+        "refresh": 2,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 1,
+        "type": "query"
+      },
+      {
+        "allValue": ".*",
+        "current": {
+          "selected": false,
+          "text": "All",
+          "value": "$__all"
+        },
+        "datasource": {
+          "type": "prometheus",
+          "uid": "prometheus"
+        },
+        "definition": "label_values(up{job=~\"node|windows\", lokasi=~\"$lokasi\", application=~\"$application\"}, server_id)",
+        "hide": 0,
+        "includeAll": true,
+        "label": "Server",
+        "multi": true,
+        "name": "server",
+        "options": [],
+        "query": {
+          "qryType": 1,
+          "query": "label_values(up{job=~\"node|windows\", lokasi=~\"$lokasi\", application=~\"$application\"}, server_id)",
+          "refId": "PrometheusVariableQueryEditor-VariableQuery"
+        },
+        "refresh": 2,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 1,
+        "type": "query"
+      },
+      {
+        "current": {
+          "selected": true,
+          "text": "7d",
+          "value": "7d"
+        },
+        "hide": 0,
+        "includeAll": false,
+        "label": "Basis Historis",
+        "multi": false,
+        "name": "lookback",
+        "options": [
+          {
+            "selected": true,
+            "text": "7d",
+            "value": "7d"
+          },
+          {
+            "selected": false,
+            "text": "14d",
+            "value": "14d"
+          },
+          {
+            "selected": false,
+            "text": "30d",
+            "value": "30d"
+          }
+        ],
+        "query": "7d,14d,30d",
+        "skipUrlSync": false,
+        "type": "custom"
+      },
+      {
+        "current": {
+          "selected": true,
+          "text": "14",
+          "value": "14"
+        },
+        "hide": 0,
+        "includeAll": false,
+        "label": "Horizon Prediksi (Hari)",
+        "multi": false,
+        "name": "horizon",
+        "options": [
+          {
+            "selected": false,
+            "text": "7",
+            "value": "7"
+          },
+          {
+            "selected": true,
+            "text": "14",
+            "value": "14"
+          },
+          {
+            "selected": false,
+            "text": "30",
+            "value": "30"
+          }
+        ],
+        "query": "7,14,30",
+        "skipUrlSync": false,
+        "type": "custom"
+      }
+    ]
+  },
+  "time": {
+    "from": "now-7d",
+    "to": "now"
+  },
+  "timepicker": {},
+  "timezone": "Asia/Jakarta",
+  "title": "Infra 06 - Capacity Planning & Prediksi Resource",
+  "uid": "lrt-infra-capacity-planning",
+  "version": 1,
+  "description": ""
+}
