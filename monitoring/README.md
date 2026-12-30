@@ -14,12 +14,12 @@ Ambang alert (standar PPT):
 
 Dashboard Grafana:
 
-1. **01 Executive Overview**
-2. **02 Infrastructure Health** (bandwidth, SNMP, ICMP)
-3. **03 Server Deep Dive**
-4. **04 Centralized Logs** (Alloy → Loki)
-5. **05 Service Availability**
-6. **06 Incident Monitoring**
+1. **01 Ringkasan Eksekutif**
+2. **02 Kesehatan Infrastruktur** (bandwidth, SNMP, ICMP)
+3. **03 Detail Server**
+4. **04 Log Terpusat** (Alloy → Loki)
+5. **05 Ketersediaan Layanan**
+6. **06 Pantauan Insiden**
 
 ---
 

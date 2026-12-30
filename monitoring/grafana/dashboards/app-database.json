@@ -2,7 +2,7 @@
   "annotations": {
     "list": []
   },
-  "description": "Status service systemd, probe HTTP/TCP, dan metrik PostgreSQL bila exporter sudah dipasang.",
+  "description": "Status layanan, pemeriksaan HTTP/TCP, dan ringkasan database.",
   "editable": true,
   "fiscalYearStartMonth": 0,
   "graphTooltip": 1,
@@ -14,7 +14,7 @@
       "includeVars": true,
       "keepTime": true,
       "targetBlank": false,
-      "title": "Overview",
+      "title": "Ringkasan",
       "type": "link",
       "url": "/d/lrt-server-health/data-center-overview"
     },
@@ -24,7 +24,7 @@
       "includeVars": true,
       "keepTime": true,
       "targetBlank": false,
-      "title": "Server Detail",
+      "title": "Detail Server",
       "type": "link",
       "url": "/d/lrt-server-detail/server-detail"
     },
@@ -63,7 +63,7 @@
   "panels": [
     {
       "type": "row",
-      "title": "Service",
+      "title": "Layanan",
       "collapsed": false,
       "gridPos": {
         "h": 1,
@@ -76,7 +76,7 @@
     },
     {
       "type": "stat",
-      "title": "Service UP",
+      "title": "Layanan aktif",
       "datasource": {
         "type": "prometheus",
         "uid": "prometheus"
@@ -95,7 +95,7 @@
           },
           "editorMode": "code",
           "expr": "count(lrt_service_up == 1) or vector(0)",
-          "legendFormat": "Service UP",
+          "legendFormat": "Layanan aktif",
           "refId": "A",
           "instant": true,
           "format": "time_series"
@@ -103,7 +103,7 @@
       ],
       "fieldConfig": {
         "defaults": {
-          "displayName": "Service UP",
+          "displayName": "Layanan aktif",
           "color": {
             "mode": "fixed",
             "fixedColor": "green"
@@ -141,7 +141,7 @@
     },
     {
       "type": "stat",
-      "title": "Service DOWN",
+      "title": "Layanan mati",
       "datasource": {
         "type": "prometheus",
         "uid": "prometheus"
@@ -160,7 +160,7 @@
           },
           "editorMode": "code",
           "expr": "count((lrt_service_expected == 1) and on(instance, name) (lrt_service_up == 0)) or vector(0)",
-          "legendFormat": "Service DOWN",
+          "legendFormat": "Layanan mati",
           "refId": "A",
           "instant": true,
           "format": "time_series"
@@ -168,7 +168,7 @@
       ],
       "fieldConfig": {
         "defaults": {
-          "displayName": "Service DOWN",
+          "displayName": "Layanan mati",
           "color": {
             "mode": "fixed",
             "fixedColor": "red"
@@ -206,7 +206,7 @@
     },
     {
       "type": "stat",
-      "title": "Probe OK",
+      "title": "Pemeriksaan berhasil",
       "datasource": {
         "type": "prometheus",
         "uid": "prometheus"
@@ -225,7 +225,7 @@
           },
           "editorMode": "code",
           "expr": "count(probe_success == 1) or vector(0)",
-          "legendFormat": "Probe OK",
+          "legendFormat": "Pemeriksaan berhasil",
           "refId": "A",
           "instant": true,
           "format": "time_series"
@@ -233,7 +233,7 @@
       ],
       "fieldConfig": {
         "defaults": {
-          "displayName": "Probe OK",
+          "displayName": "Pemeriksaan berhasil",
           "color": {
             "mode": "fixed",
             "fixedColor": "green"
@@ -271,7 +271,7 @@
     },
     {
       "type": "stat",
-      "title": "Probe gagal",
+      "title": "Pemeriksaan gagal",
       "datasource": {
         "type": "prometheus",
         "uid": "prometheus"
@@ -290,7 +290,7 @@
           },
           "editorMode": "code",
           "expr": "count(probe_success == 0) or vector(0)",
-          "legendFormat": "Probe gagal",
+          "legendFormat": "Pemeriksaan gagal",
           "refId": "A",
           "instant": true,
           "format": "time_series"
@@ -298,7 +298,7 @@
       ],
       "fieldConfig": {
         "defaults": {
-          "displayName": "Probe gagal",
+          "displayName": "Pemeriksaan gagal",
           "color": {
             "mode": "fixed",
             "fixedColor": "red"
@@ -336,8 +336,8 @@
     },
     {
       "type": "table",
-      "title": "Status service",
-      "description": "1 = berjalan, 0 = mati. Daftar service berasal dari agent lrt_service_expected.",
+      "title": "Status layanan",
+      "description": "Aktif atau mati untuk setiap layanan yang dipantau.",
       "datasource": {
         "type": "prometheus",
         "uid": "prometheus"
@@ -376,19 +376,24 @@
               "job": true,
               "host": true,
               "monitor": true,
-              "datacenter": true
+              "datacenter": true,
+              "prometheus": true,
+              "replica": true,
+              "receive": true,
+              "tenant_id": true,
+              "instance": true
             },
             "indexByName": {
               "Server": 0,
               "Aplikasi": 1,
-              "Service": 2,
-              "UP": 3
+              "Layanan": 2,
+              "Status": 3
             },
             "renameByName": {
               "server_id": "Server",
               "application": "Aplikasi",
-              "name": "Service",
-              "Value": "UP"
+              "name": "Layanan",
+              "Value": "Status"
             }
           }
         }
@@ -403,7 +408,8 @@
             "cellOptions": {
               "type": "auto"
             },
-            "inspect": false
+            "inspect": false,
+            "filterable": true
           },
           "thresholds": {
             "mode": "absolute",
@@ -415,7 +421,42 @@
             ]
           }
         },
-        "overrides": []
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Status"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "0": {
+                        "text": "Mati",
+                        "color": "red",
+                        "index": 0
+                      },
+                      "1": {
+                        "text": "Aktif",
+                        "color": "green",
+                        "index": 1
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              }
+            ]
+          }
+        ]
       },
       "options": {
         "cellHeight": "sm",
@@ -429,8 +470,8 @@
     },
     {
       "type": "table",
-      "title": "Probe HTTP / TCP",
-      "description": "",
+      "title": "Pemeriksaan HTTP / TCP",
+      "description": "Berhasil atau gagal untuk setiap target yang dipantau.",
       "datasource": {
         "type": "prometheus",
         "uid": "prometheus"
@@ -466,22 +507,26 @@
             "excludeByName": {
               "Time": true,
               "__name__": true,
-              "job": true,
+              "job": false,
               "host": true,
               "monitor": true,
-              "datacenter": true
+              "datacenter": true,
+              "prometheus": true,
+              "replica": true,
+              "receive": true,
+              "tenant_id": true
             },
             "indexByName": {
               "Server": 0,
               "Jenis": 1,
               "Target": 2,
-              "OK": 3
+              "Hasil": 3
             },
             "renameByName": {
               "server_id": "Server",
               "job": "Jenis",
               "instance": "Target",
-              "Value": "OK"
+              "Value": "Hasil"
             }
           }
         }
@@ -496,7 +541,8 @@
             "cellOptions": {
               "type": "auto"
             },
-            "inspect": false
+            "inspect": false,
+            "filterable": true
           },
           "thresholds": {
             "mode": "absolute",
@@ -508,7 +554,42 @@
             ]
           }
         },
-        "overrides": []
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Hasil"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "0": {
+                        "text": "Gagal",
+                        "color": "red",
+                        "index": 0
+                      },
+                      "1": {
+                        "text": "Berhasil",
+                        "color": "green",
+                        "index": 1
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              }
+            ]
+          }
+        ]
       },
       "options": {
         "cellHeight": "sm",
@@ -522,7 +603,7 @@
     },
     {
       "type": "timeseries",
-      "title": "Waktu respons probe",
+      "title": "Waktu respons",
       "description": "",
       "datasource": {
         "type": "prometheus",
@@ -595,22 +676,6 @@
       "id": 9
     },
     {
-      "type": "text",
-      "title": "PostgreSQL",
-      "gridPos": {
-        "h": 3,
-        "w": 24,
-        "x": 0,
-        "y": 22
-      },
-      "options": {
-        "mode": "markdown",
-        "content": "Panel di bawah terisi setelah **postgres_exporter** dipasang pada server database (tahap 2). Service dan probe di atas sudah memakai data yang ada."
-      },
-      "pluginVersion": "11.2.2",
-      "id": 10
-    },
-    {
       "type": "stat",
       "title": "Koneksi",
       "datasource": {
@@ -621,7 +686,7 @@
         "h": 4,
         "w": 8,
         "x": 0,
-        "y": 25
+        "y": 22
       },
       "targets": [
         {
@@ -687,7 +752,7 @@
         "h": 8,
         "w": 8,
         "x": 8,
-        "y": 25
+        "y": 22
       },
       "targets": [
         {
@@ -738,7 +803,7 @@
     },
     {
       "type": "timeseries",
-      "title": "Database locks",
+      "title": "Kunci database",
       "description": "",
       "datasource": {
         "type": "prometheus",
@@ -748,7 +813,7 @@
         "h": 8,
         "w": 8,
         "x": 16,
-        "y": 25
+        "y": 22
       },
       "targets": [
         {
@@ -810,7 +875,7 @@
     "to": "now"
   },
   "timezone": "Asia/Jakarta",
-  "title": "05 Service Availability",
+  "title": "05 Ketersediaan Layanan",
   "uid": "lrt-app-db",
   "weekStart": "monday",
   "templating": {
@@ -840,7 +905,7 @@
         "allValue": ".*",
         "current": {
           "selected": true,
-          "text": "All",
+          "text": "Semua",
           "value": "$__all"
         }
       }

@@ -2,7 +2,7 @@
   "annotations": {
     "list": []
   },
-  "description": "CPU per core, RAM, swap, disk per mount, I/O, trafik jaringan, dan uptime satu server.",
+  "description": "CPU, RAM, swap, disk, jaringan, proses, dan uptime satu server.",
   "editable": true,
   "fiscalYearStartMonth": 0,
   "graphTooltip": 1,
@@ -14,7 +14,7 @@
       "includeVars": true,
       "keepTime": true,
       "targetBlank": false,
-      "title": "Overview",
+      "title": "Ringkasan",
       "type": "link",
       "url": "/d/lrt-server-health/data-center-overview"
     },
@@ -76,7 +76,7 @@
     },
     {
       "type": "stat",
-      "title": "Uptime",
+      "title": "Waktu hidup",
       "datasource": {
         "type": "prometheus",
         "uid": "prometheus"
@@ -95,7 +95,7 @@
           },
           "editorMode": "code",
           "expr": "(time() - node_boot_time_seconds{server_id=~\"$server\"}) or (time() - windows_system_system_up_time{server_id=~\"$server\"})",
-          "legendFormat": "Uptime",
+          "legendFormat": "Waktu hidup",
           "refId": "A",
           "instant": true,
           "format": "time_series"
@@ -103,7 +103,7 @@
       ],
       "fieldConfig": {
         "defaults": {
-          "displayName": "Uptime",
+          "displayName": "Waktu hidup",
           "color": {
             "mode": "fixed",
             "fixedColor": "text"
@@ -336,7 +336,7 @@
     },
     {
       "type": "stat",
-      "title": "Load 1m",
+      "title": "Beban 1 menit",
       "datasource": {
         "type": "prometheus",
         "uid": "prometheus"
@@ -355,7 +355,7 @@
           },
           "editorMode": "code",
           "expr": "node_load1{server_id=~\"$server\"}",
-          "legendFormat": "Load 1m",
+          "legendFormat": "Beban 1 menit",
           "refId": "A",
           "instant": true,
           "format": "time_series"
@@ -363,7 +363,7 @@
       ],
       "fieldConfig": {
         "defaults": {
-          "displayName": "Load 1m",
+          "displayName": "Beban 1 menit",
           "color": {
             "mode": "fixed",
             "fixedColor": "text"
@@ -479,7 +479,7 @@
     },
     {
       "type": "timeseries",
-      "title": "CPU per core",
+      "title": "CPU per inti",
       "description": "",
       "datasource": {
         "type": "prometheus",
@@ -603,7 +603,7 @@
     },
     {
       "type": "row",
-      "title": "Storage",
+      "title": "Penyimpanan",
       "collapsed": false,
       "gridPos": {
         "h": 1,
@@ -616,7 +616,7 @@
     },
     {
       "type": "table",
-      "title": "Disk per mount",
+      "title": "Disk per partisi",
       "description": "",
       "datasource": {
         "type": "prometheus",
@@ -656,17 +656,22 @@
               "job": true,
               "host": true,
               "monitor": true,
-              "datacenter": true
+              "datacenter": true,
+              "prometheus": true,
+              "replica": true,
+              "receive": true,
+              "tenant_id": true,
+              "instance": true
             },
             "indexByName": {
               "Server": 0,
-              "Mount": 1,
+              "Partisi": 1,
               "Volume": 2,
               "Terpakai %": 3
             },
             "renameByName": {
               "server_id": "Server",
-              "mountpoint": "Mount",
+              "mountpoint": "Partisi",
               "volume": "Volume",
               "Value": "Terpakai %"
             }
@@ -683,7 +688,8 @@
             "cellOptions": {
               "type": "auto"
             },
-            "inspect": false
+            "inspect": false,
+            "filterable": true
           },
           "thresholds": {
             "mode": "absolute",
@@ -695,7 +701,24 @@
             ]
           }
         },
-        "overrides": []
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Terpakai %"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          }
+        ]
       },
       "options": {
         "cellHeight": "sm",
@@ -709,7 +732,7 @@
     },
     {
       "type": "timeseries",
-      "title": "Disk I/O",
+      "title": "Baca/tulis disk",
       "description": "",
       "datasource": {
         "type": "prometheus",
@@ -864,8 +887,8 @@
     },
     {
       "type": "timeseries",
-      "title": "Proses CPU tertinggi",
-      "description": "Butuh process-exporter di VM.",
+      "title": "Proses pemakai CPU tertinggi",
+      "description": "Sepuluh proses dengan pemakaian CPU tertinggi.",
       "datasource": {
         "type": "prometheus",
         "uid": "prometheus"
@@ -936,7 +959,7 @@
     "to": "now"
   },
   "timezone": "Asia/Jakarta",
-  "title": "03 Server Deep Dive",
+  "title": "03 Detail Server",
   "uid": "lrt-server-detail",
   "weekStart": "monday",
   "templating": {

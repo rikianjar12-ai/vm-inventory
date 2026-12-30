@@ -297,8 +297,6 @@ export async function getOverview(): Promise<OverviewData> {
     };
   } catch (error) {
     const message = explain(error);
-    return empty(
-      `${message}. Pastikan Prometheus berjalan dan PROMETHEUS_URL mengarah ke sana.`
-    );
+    return empty(`${message}. Data pantauan belum tersedia.`);
   }
 }

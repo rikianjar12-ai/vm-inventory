@@ -5,7 +5,7 @@ import { grafanaLinks } from "@/lib/grafana";
 export const dynamic = "force-dynamic";
 
 export const metadata = {
-  title: "Data Center Overview · LRT Jabodebek",
+  title: "Pantauan Server · LRT Jabodebek",
 };
 
 export default async function MonitoringPage() {

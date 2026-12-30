@@ -2,7 +2,7 @@
   "annotations": {
     "list": []
   },
-  "description": "Alert yang sedang menyala, severity, server terdampak, dan proses abnormal.",
+  "description": "Alert yang sedang aktif, tingkat keparahan, dan proses tidak normal.",
   "editable": true,
   "fiscalYearStartMonth": 0,
   "graphTooltip": 1,
@@ -14,7 +14,7 @@
       "includeVars": true,
       "keepTime": true,
       "targetBlank": false,
-      "title": "Overview",
+      "title": "Ringkasan",
       "type": "link",
       "url": "/d/lrt-server-health/data-center-overview"
     },
@@ -24,7 +24,7 @@
       "includeVars": true,
       "keepTime": true,
       "targetBlank": false,
-      "title": "Server Detail",
+      "title": "Detail Server",
       "type": "link",
       "url": "/d/lrt-server-detail/server-detail"
     },
@@ -76,7 +76,7 @@
     },
     {
       "type": "stat",
-      "title": "Critical",
+      "title": "Kritis",
       "datasource": {
         "type": "prometheus",
         "uid": "prometheus"
@@ -95,7 +95,7 @@
           },
           "editorMode": "code",
           "expr": "count(ALERTS{alertstate=\"firing\",severity=\"critical\"}) or vector(0)",
-          "legendFormat": "Critical",
+          "legendFormat": "Kritis",
           "refId": "A",
           "instant": true,
           "format": "time_series"
@@ -103,7 +103,7 @@
       ],
       "fieldConfig": {
         "defaults": {
-          "displayName": "Critical",
+          "displayName": "Kritis",
           "color": {
             "mode": "fixed",
             "fixedColor": "red"
@@ -141,7 +141,7 @@
     },
     {
       "type": "stat",
-      "title": "High",
+      "title": "Tinggi",
       "datasource": {
         "type": "prometheus",
         "uid": "prometheus"
@@ -160,7 +160,7 @@
           },
           "editorMode": "code",
           "expr": "count(ALERTS{alertstate=\"firing\",severity=~\"high|warning\"}) or vector(0)",
-          "legendFormat": "High",
+          "legendFormat": "Tinggi",
           "refId": "A",
           "instant": true,
           "format": "time_series"
@@ -168,7 +168,7 @@
       ],
       "fieldConfig": {
         "defaults": {
-          "displayName": "High",
+          "displayName": "Tinggi",
           "color": {
             "mode": "fixed",
             "fixedColor": "yellow"
@@ -206,7 +206,7 @@
     },
     {
       "type": "stat",
-      "title": "Pending",
+      "title": "Menunggu",
       "datasource": {
         "type": "prometheus",
         "uid": "prometheus"
@@ -225,7 +225,7 @@
           },
           "editorMode": "code",
           "expr": "count(ALERTS{alertstate=\"pending\"}) or vector(0)",
-          "legendFormat": "Pending",
+          "legendFormat": "Menunggu",
           "refId": "A",
           "instant": true,
           "format": "time_series"
@@ -233,7 +233,7 @@
       ],
       "fieldConfig": {
         "defaults": {
-          "displayName": "Pending",
+          "displayName": "Menunggu",
           "color": {
             "mode": "fixed",
             "fixedColor": "text"
@@ -272,7 +272,7 @@
     {
       "type": "table",
       "title": "Alert aktif",
-      "description": "Baris hilang sendiri saat kondisi pulih (RESOLVED).",
+      "description": "Baris hilang sendiri setelah kondisi kembali normal.",
       "datasource": {
         "type": "prometheus",
         "uid": "prometheus"
@@ -312,25 +312,29 @@
               "job": true,
               "monitor": true,
               "datacenter": true,
-              "prometheus": true
+              "prometheus": true,
+              "host": true,
+              "replica": true,
+              "receive": true,
+              "tenant_id": true
             },
             "indexByName": {
               "Alert": 0,
-              "Status": 1,
-              "Severity": 2,
+              "Kondisi": 1,
+              "Tingkat": 2,
               "Server": 3,
-              "Service": 4,
-              "Mount": 5,
-              "Instance": 6
+              "Layanan": 4,
+              "Partisi": 5,
+              "Alamat": 6
             },
             "renameByName": {
               "alertname": "Alert",
-              "alertstate": "Status",
-              "severity": "Severity",
+              "alertstate": "Kondisi",
+              "severity": "Tingkat",
               "server_id": "Server",
-              "instance": "Instance",
-              "name": "Service",
-              "mountpoint": "Mount"
+              "instance": "Alamat",
+              "name": "Layanan",
+              "mountpoint": "Partisi"
             }
           }
         }
@@ -345,7 +349,8 @@
             "cellOptions": {
               "type": "auto"
             },
-            "inspect": false
+            "inspect": false,
+            "filterable": true
           },
           "thresholds": {
             "mode": "absolute",
@@ -357,7 +362,81 @@
             ]
           }
         },
-        "overrides": []
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Kondisi"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "firing": {
+                        "text": "Aktif",
+                        "color": "red",
+                        "index": 0
+                      },
+                      "pending": {
+                        "text": "Menunggu",
+                        "color": "yellow",
+                        "index": 1
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Tingkat"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "critical": {
+                        "text": "Kritis",
+                        "color": "red",
+                        "index": 0
+                      },
+                      "high": {
+                        "text": "Tinggi",
+                        "color": "orange",
+                        "index": 1
+                      },
+                      "warning": {
+                        "text": "Peringatan",
+                        "color": "yellow",
+                        "index": 2
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              }
+            ]
+          }
+        ]
       },
       "options": {
         "cellHeight": "sm",
@@ -424,7 +503,11 @@
               "job": true,
               "host": true,
               "monitor": true,
-              "datacenter": true
+              "datacenter": true,
+              "prometheus": true,
+              "replica": true,
+              "receive": true,
+              "tenant_id": true
             },
             "indexByName": {
               "Server": 0,
@@ -449,7 +532,8 @@
             "cellOptions": {
               "type": "auto"
             },
-            "inspect": false
+            "inspect": false,
+            "filterable": true
           },
           "thresholds": {
             "mode": "absolute",
@@ -475,7 +559,7 @@
     },
     {
       "type": "timeseries",
-      "title": "Jumlah alert firing",
+      "title": "Jumlah alert aktif",
       "description": "",
       "datasource": {
         "type": "prometheus",
@@ -495,7 +579,7 @@
           },
           "editorMode": "code",
           "expr": "count(ALERTS{alertstate=\"firing\"}) or vector(0)",
-          "legendFormat": "Firing",
+          "legendFormat": "Aktif",
           "refId": "A"
         }
       ],
@@ -546,7 +630,7 @@
     "to": "now"
   },
   "timezone": "Asia/Jakarta",
-  "title": "06 Incident Monitoring",
+  "title": "06 Pantauan Insiden",
   "uid": "lrt-alerts",
   "weekStart": "monday"
 }

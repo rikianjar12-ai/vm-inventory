@@ -9,7 +9,7 @@ type Filter = "all" | "offline" | "warning" | "online";
 const FILTERS: { id: Filter; label: string }[] = [
   { id: "all", label: "Semua" },
   { id: "offline", label: "Offline" },
-  { id: "warning", label: "Warning" },
+  { id: "warning", label: "Peringatan" },
   { id: "online", label: "Online" },
 ];
 
@@ -29,8 +29,8 @@ function formatClock(iso: string) {
 
 function healthLabel(health: Health) {
   if (health === "online") return "Online";
-  if (health === "warning") return "Warning";
-  if (health === "critical") return "Critical";
+  if (health === "warning") return "Peringatan";
+  if (health === "critical") return "Kritis";
   return "Offline";
 }
 
@@ -216,7 +216,7 @@ export function DataCenterBoard({
         <header className={styles.header}>
           <div>
             <p className={styles.kicker}>LRT Jabodebek</p>
-            <h1>IT Data Center • Server Monitoring Overview</h1>
+            <h1>Pantauan Server Data Center</h1>
           </div>
           <div className={styles.headerSide}>
             <span className={styles.live}>
@@ -230,8 +230,8 @@ export function DataCenterBoard({
         </header>
 
         <nav className={styles.tabs} aria-label="Dashboard monitoring">
-          <span className={styles.tabActive}>Overview</span>
-          <a href={links.server}>Server Detail</a>
+          <span className={styles.tabActive}>Ringkasan</span>
+          <a href={links.server}>Detail Server</a>
           <a href={links.app}>Aplikasi & Database</a>
           <a href={links.network}>Jaringan</a>
           <a href={links.alerts}>Alert</a>
@@ -254,16 +254,16 @@ export function DataCenterBoard({
             <strong>{data.totals.offline}</strong>
           </article>
           <article className={`${styles.card} ${styles.cardWarning}`}>
-            <span>Warning</span>
+            <span>Peringatan</span>
             <strong>{data.totals.warning}</strong>
-            <em>{critical > 0 ? `${critical} kritis di dalamnya` : "CPU, RAM, atau disk"}</em>
+            <em>{critical > 0 ? `${critical} server kritis` : "CPU, RAM, atau disk"}</em>
           </article>
         </section>
 
         <section className={styles.charts}>
           <article className={styles.panel}>
             <header>
-              <h2>CPU Utilization</h2>
+              <h2>Pemakaian CPU</h2>
               <strong>{formatPercent(data.cpuAvg)}</strong>
               <span>rata-rata</span>
             </header>
@@ -271,7 +271,7 @@ export function DataCenterBoard({
           </article>
           <article className={styles.panel}>
             <header>
-              <h2>Memory Utilization</h2>
+              <h2>Pemakaian RAM</h2>
               <strong>{formatPercent(data.ramAvg)}</strong>
               <span>rata-rata</span>
             </header>
@@ -282,8 +282,8 @@ export function DataCenterBoard({
         <section className={styles.listPanel}>
           <header className={styles.listHead}>
             <div>
-              <h2>Server Health Status</h2>
-              <p>Ambang warning/kritis: CPU 70/85 · RAM 75/90 · Disk 75/85. Alert menyala setelah 10 menit.</p>
+              <h2>Status kesehatan server</h2>
+              <p>Daftar server beserta pemakaian CPU, RAM, dan disk.</p>
             </div>
             <label className={styles.search}>
               <span className={styles.visuallyHidden}>Cari server</span>

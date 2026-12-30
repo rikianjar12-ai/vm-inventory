@@ -8,8 +8,8 @@ PROM = {"type": "prometheus", "uid": "prometheus"}
 DS = {"type": "prometheus", "uid": "prometheus"}
 
 NAV = [
-    ("lrt-server-health", "data-center-overview", "Overview"),
-    ("lrt-server-detail", "server-detail", "Server Detail"),
+    ("lrt-server-health", "data-center-overview", "Ringkasan"),
+    ("lrt-server-detail", "server-detail", "Detail Server"),
     ("lrt-app-db", "aplikasi-database", "Aplikasi & Database"),
     ("lrt-network", "jaringan", "Jaringan"),
     ("lrt-alerts", "alert-insiden", "Alert"),
@@ -57,7 +57,7 @@ def server_var(include_all=True, multi=True):
     }
     if include_all:
         var["allValue"] = ".*"
-        var["current"] = {"selected": True, "text": "All", "value": "$__all"}
+        var["current"] = {"selected": True, "text": "Semua", "value": "$__all"}
     return var
 
 
@@ -302,7 +302,7 @@ def write(name, body):
 
 def overview():
     health = table(
-        "Server Health Status",
+        "Status kesehatan server",
         [
             target(f'up{{job=~"node|windows",{S}}}', "A", instant=True, fmt="table"),
             target(CPU, "C", instant=True, fmt="table"),
@@ -318,8 +318,8 @@ def overview():
                 "server_id": "Server",
                 "application": "Aplikasi",
                 "lokasi": "Lokasi",
-                "instance": "Instance",
-                "Value #A": "UP",
+                "instance": "Alamat",
+                "Value #A": "Status",
                 "Value #C": "CPU %",
                 "Value #B": "RAM %",
                 "Value #D": "Disk %",
@@ -328,43 +328,43 @@ def overview():
                 "Server": 0,
                 "Aplikasi": 1,
                 "Lokasi": 2,
-                "Instance": 3,
-                "UP": 4,
+                "Alamat": 3,
+                "Status": 4,
                 "CPU %": 5,
                 "RAM %": 6,
                 "Disk %": 7,
             },
         ),
-        "UP=1 online. Warning: CPU ≥ 70, RAM ≥ 75, disk ≥ 75. Kritis: CPU > 85, RAM > 90, disk > 85.",
+        "Online berarti server merespons. Tinggi: CPU di atas 85%, RAM di atas 90%, atau disk di atas 85%.",
     )
     return dash(
-        "Data Center Overview",
+        "01 Ringkasan Eksekutif",
         "lrt-server-health",
-        "Halaman utama ruang Data Center: total server, online/offline, warning, rata-rata CPU/RAM, dan kesehatan tiap server.",
+        "Status server, ketersediaan, peringatan, serta rata-rata CPU dan RAM.",
         [
             row("Ringkasan", 0),
             stat('count(up{job=~"node|windows"}) or vector(0)', "Total Server", 0, 1, 6, 4, "text"),
             stat('count(up{job=~"node|windows"} == 1) or vector(0)', "Online", 6, 1, 6, 4, "green"),
             stat('count(up{job=~"node|windows"} == 0) or vector(0)', "Offline", 12, 1, 6, 4, "red"),
-            stat(WARN, "Warning", 18, 1, 6, 4, "yellow"),
+            stat(WARN, "Tinggi", 18, 1, 6, 4, "yellow"),
             row("Utilisasi", 5),
             timeseries(
-                "CPU Utilization",
+                "Pemakaian CPU",
                 [target(CPU_AVG, legend="Rata-rata")],
                 0,
                 6,
                 12,
                 7,
-                description="Rata-rata CPU server yang sedang mengirim metrik. Garis acuan operasional: 70% dan 85%.",
+                description="Rata-rata CPU server yang sedang terpantau.",
             ),
             timeseries(
-                "Memory Utilization",
+                "Pemakaian RAM",
                 [target(RAM_AVG, legend="Rata-rata")],
                 12,
                 6,
                 12,
                 7,
-                description="Rata-rata RAM. Garis acuan operasional: 75% dan 90%.",
+                description="Rata-rata RAM server yang sedang terpantau.",
             ),
             row("Kesehatan server", 13),
             health,
@@ -381,13 +381,13 @@ def fix_stat_order(panel):
 
 def server_detail():
     return dash(
-        "Server Detail",
+        "03 Detail Server",
         "lrt-server-detail",
-        "CPU per core, RAM, swap, disk per mount, I/O, trafik jaringan, dan uptime satu server.",
+        "CPU, RAM, swap, disk, jaringan, proses, dan uptime satu server.",
         [
             row("Kondisi server", 0),
             stat(
-                "Uptime",
+                "Waktu hidup",
                 f'(time() - node_boot_time_seconds{{{S}}}) or (time() - windows_system_system_up_time{{{S}}})',
                 0, 1, 4, 4, "text", "s",
             ),
@@ -398,7 +398,7 @@ def server_detail():
                 f'(node_memory_SwapTotal_bytes{{{S}}} > 0) * (100 * (1 - node_memory_SwapFree_bytes{{{S}}} / node_memory_SwapTotal_bytes{{{S}}}))',
                 12, 1, 4, 4, "orange", "percent",
             ),
-            stat("Load 1m", f'node_load1{{{S}}}', 16, 1, 4, 4, "text", "short"),
+            stat("Beban 1 menit", f'node_load1{{{S}}}', 16, 1, 4, 4, "text", "short"),
             stat(
                 "Disk tersibuk",
                 DISK,
@@ -406,7 +406,7 @@ def server_detail():
             ),
             row("CPU dan memori", 5),
             timeseries(
-                "CPU per core",
+                "CPU per inti",
                 [target(
                     f'100 * (1 - avg by (cpu) (rate(node_cpu_seconds_total{{mode="idle",{S}}}[5m])))',
                     legend="core {{cpu}}",
@@ -418,9 +418,9 @@ def server_detail():
                 [target(RAM, legend="{{server_id}}")],
                 12, 6, 12, 8,
             ),
-            row("Storage", 14),
+            row("Penyimpanan", 14),
             table(
-                "Disk per mount",
+                "Disk per partisi",
                 [target(
                     f'max by (instance, server_id, mountpoint, volume) ('
                     f'(100 - (100 * node_filesystem_avail_bytes{{{FS},{S}}} / node_filesystem_size_bytes{{{FS},{S}}}))'
@@ -430,12 +430,12 @@ def server_detail():
                 )],
                 0, 15, 12, 8,
                 organize(
-                    {"server_id": "Server", "mountpoint": "Mount", "volume": "Volume", "Value": "Terpakai %"},
-                    {"Server": 0, "Mount": 1, "Volume": 2, "Terpakai %": 3},
+                    {"server_id": "Server", "mountpoint": "Partisi", "volume": "Volume", "Value": "Terpakai %"},
+                    {"Server": 0, "Partisi": 1, "Volume": 2, "Terpakai %": 3},
                 ),
             ),
             timeseries(
-                "Disk I/O",
+                "Baca/tulis disk",
                 [
                     target(
                         f'sum by (server_id, device) (rate(node_disk_read_bytes_total{{{S}}}[5m]))',
@@ -464,13 +464,13 @@ def server_detail():
                 0, 24, 12, 8, unit="Bps", max_value=None,
             ),
             timeseries(
-                "Proses CPU tertinggi",
+                "Proses pemakai CPU tertinggi",
                 [target(
                     f'topk(10, sum by (server_id, groupname) (rate(namedprocess_namegroup_cpu_seconds_total{{{S}}}[5m])) * 100)',
                     legend="{{server_id}} {{groupname}}",
                 )],
                 12, 24, 12, 8,
-                description="Butuh process-exporter di VM.",
+                description="Sepuluh proses dengan pemakaian CPU tertinggi.",
             ),
         ],
         server_var(False, False),
@@ -480,69 +480,64 @@ def server_detail():
 
 def app_db():
     return dash(
-        "Aplikasi & Database",
+        "05 Ketersediaan Layanan",
         "lrt-app-db",
-        "Status service systemd, probe HTTP/TCP, dan metrik PostgreSQL bila exporter sudah dipasang.",
+        "Status layanan, pemeriksaan HTTP/TCP, dan ringkasan database.",
         [
-            row("Service", 0),
-            stat("Service UP", 'count(lrt_service_up == 1) or vector(0)', 0, 1, 6, 4, "green"),
+            row("Layanan", 0),
+            stat("Layanan aktif", 'count(lrt_service_up == 1) or vector(0)', 0, 1, 6, 4, "green"),
             stat(
-                "Service DOWN",
+                "Layanan mati",
                 "count((lrt_service_expected == 1) and on(instance, name) (lrt_service_up == 0)) or vector(0)",
                 6, 1, 6, 4, "red",
             ),
-            stat("Probe OK", 'count(probe_success == 1) or vector(0)', 12, 1, 6, 4, "green"),
-            stat("Probe gagal", 'count(probe_success == 0) or vector(0)', 18, 1, 6, 4, "red"),
+            stat("Pemeriksaan berhasil", 'count(probe_success == 1) or vector(0)', 12, 1, 6, 4, "green"),
+            stat("Pemeriksaan gagal", 'count(probe_success == 0) or vector(0)', 18, 1, 6, 4, "red"),
             table(
-                "Status service",
+                "Status layanan",
                 [target(
                     f'max by (instance, server_id, application, name) (lrt_service_up{{{S}}})',
                     "A", instant=True, fmt="table",
                 )],
                 0, 5, 14, 9,
                 organize(
-                    {"server_id": "Server", "application": "Aplikasi", "name": "Service", "Value": "UP"},
-                    {"Server": 0, "Aplikasi": 1, "Service": 2, "UP": 3},
+                    {"server_id": "Server", "application": "Aplikasi", "name": "Layanan", "Value": "Status"},
+                    {"Server": 0, "Aplikasi": 1, "Layanan": 2, "Status": 3},
                 ),
-                "1 = berjalan, 0 = mati. Daftar service berasal dari agent lrt_service_expected.",
+                "Aktif atau mati untuk setiap layanan yang dipantau.",
             ),
             table(
-                "Probe HTTP / TCP",
+                "Pemeriksaan HTTP / TCP",
                 [target(
                     f'max by (instance, server_id, job) (probe_success{{{S}}})',
                     "A", instant=True, fmt="table",
                 )],
                 14, 5, 10, 9,
                 organize(
-                    {"server_id": "Server", "job": "Jenis", "instance": "Target", "Value": "OK"},
+                    {"server_id": "Server", "job": "Jenis", "instance": "Target", "Value": "Hasil"},
                     {"Server": 0, "Jenis": 1, "Target": 2, "OK": 3},
                 ),
             ),
             timeseries(
-                "Waktu respons probe",
+                "Waktu respons",
                 [target(f'probe_duration_seconds{{{S}}}', legend="{{instance}}")],
                 0, 14, 24, 7, unit="s", max_value=None,
             ),
             row("Database", 21),
-            text(
-                "PostgreSQL",
-                "Panel di bawah terisi setelah **postgres_exporter** dipasang pada server database (tahap 2). Service dan probe di atas sudah memakai data yang ada.",
-                0, 22, 24, 3,
-            ),
             stat(
                 "Koneksi",
                 'sum(pg_stat_activity_count) or sum(pg_stat_database_numbackends) or vector(0)',
-                0, 25, 8, 4, "text",
+                0, 22, 8, 4, "text",
             ),
             timeseries(
                 "Transaksi commit",
                 [target("sum by (datname) (rate(pg_stat_database_xact_commit[5m]))", legend="{{datname}}")],
-                8, 25, 8, 8, unit="ops", max_value=None,
+                8, 22, 8, 8, unit="ops", max_value=None,
             ),
             timeseries(
-                "Database locks",
+                "Kunci database",
                 [target("sum by (mode) (pg_locks_count)", legend="{{mode}}")],
-                16, 25, 8, 8, unit="short", max_value=None,
+                16, 22, 8, 8, unit="short", max_value=None,
             ),
         ],
         server_var(),
@@ -553,9 +548,9 @@ def app_db():
 def network():
     dev = 'device!~"lo|veth.*|docker.*|br-.*"'
     return dash(
-        "Jaringan & Infrastruktur",
+        "02 Kesehatan Infrastruktur",
         "lrt-network",
-        "Bandwidth, error, drop, dan perkiraan packet loss dari interface server. Hardware fisik menyusul lewat SNMP.",
+        "Bandwidth, packet loss, error interface, SNMP, dan ping.",
         [
             row("Bandwidth", 0),
             timeseries(
@@ -576,27 +571,42 @@ def network():
             ),
             row("Kualitas", 9),
             timeseries(
-                "Packet loss (drop masuk)",
+                "Packet loss",
                 [target(
                     f'100 * sum by (server_id) (rate(node_network_receive_drop_total{{{S},{dev}}}[5m]))'
                     f' / sum by (server_id) (rate(node_network_receive_packets_total{{{S},{dev}}}[5m]) + rate(node_network_receive_drop_total{{{S},{dev}}}[5m]))',
                     legend="{{server_id}}",
                 )],
                 0, 10, 12, 8,
-                description="Perkiraan dari drop interface. Warning di atas 0%, kritis di atas 2%.",
+                description="Perkiraan kehilangan paket. Waspada di atas 0%, kritis di atas 2%.",
             ),
             timeseries(
-                "Error interface",
+                "Error antarmuka",
                 [target(
                     f'sum by (server_id) (rate(node_network_receive_errs_total{{{S},{dev}}}[5m]) + rate(node_network_transmit_errs_total{{{S},{dev}}}[5m]))',
                     legend="{{server_id}}",
                 )],
                 12, 10, 12, 8, unit="ops", max_value=None,
             ),
-            text(
-                "Hardware",
-                "Suhu, fan, PSU, dan RAID belum ada sumber datanya. Tahap 3 menambahkan SNMP exporter untuk server fisik dan perangkat jaringan.",
-                0, 18, 24, 3,
+            table(
+                "Perangkat SNMP",
+                [target('up{job="snmp"}', "A", instant=True, fmt="table")],
+                0, 18, 12, 8,
+                organize(
+                    {"server_id": "Server", "instance": "Target", "Value": "Status"},
+                    {"Server": 0, "Target": 1, "Status": 2},
+                ),
+                "Menampilkan perangkat SNMP yang sedang merespons.",
+            ),
+            table(
+                "Ping ICMP",
+                [target('probe_success{job="blackbox-icmp"}', "A", instant=True, fmt="table")],
+                12, 18, 12, 8,
+                organize(
+                    {"server_id": "Server", "instance": "Target", "Value": "Hasil"},
+                    {"Server": 0, "Target": 1, "Hasil": 2},
+                ),
+                "Menampilkan target ping yang berhasil atau gagal.",
             ),
         ],
         server_var(),
@@ -606,14 +616,14 @@ def network():
 
 def alerts():
     return dash(
-        "Alert & Insiden",
+        "06 Pantauan Insiden",
         "lrt-alerts",
-        "Alert yang sedang menyala, severity, server terdampak, dan proses abnormal.",
+        "Alert yang sedang aktif, tingkat keparahan, dan proses tidak normal.",
         [
             row("Aktif", 0),
-            stat("Critical", 'count(ALERTS{alertstate="firing",severity="critical"}) or vector(0)', 0, 1, 8, 4, "red"),
-            stat("Warning", 'count(ALERTS{alertstate="firing",severity="warning"}) or vector(0)', 8, 1, 8, 4, "yellow"),
-            stat("Pending", 'count(ALERTS{alertstate="pending"}) or vector(0)', 16, 1, 8, 4, "text"),
+            stat("Kritis", 'count(ALERTS{alertstate="firing",severity="critical"}) or vector(0)', 0, 1, 8, 4, "red"),
+            stat("Tinggi", 'count(ALERTS{alertstate="firing",severity=~"high|warning"}) or vector(0)', 8, 1, 8, 4, "yellow"),
+            stat("Menunggu", 'count(ALERTS{alertstate="pending"}) or vector(0)', 16, 1, 8, 4, "text"),
             table(
                 "Alert aktif",
                 [target(
@@ -624,14 +634,14 @@ def alerts():
                 organize(
                     {
                         "alertname": "Alert",
-                        "alertstate": "Status",
-                        "severity": "Severity",
+                        "alertstate": "Kondisi",
+                        "severity": "Tingkat",
                         "server_id": "Server",
-                        "instance": "Instance",
-                        "name": "Service",
-                        "mountpoint": "Mount",
+                        "instance": "Alamat",
+                        "name": "Layanan",
+                        "mountpoint": "Partisi",
                     },
-                    {"Alert": 0, "Status": 1, "Severity": 2, "Server": 3, "Service": 4, "Mount": 5, "Instance": 6},
+                    {"Alert": 0, "Kondisi": 1, "Tingkat": 2, "Server": 3, "Layanan": 4, "Partisi": 5, "Alamat": 6},
                     {
                         "Time": True,
                         "__name__": True,
@@ -642,7 +652,7 @@ def alerts():
                         "prometheus": True,
                     },
                 ),
-                "Baris hilang sendiri saat kondisi pulih (RESOLVED).",
+                "Baris hilang sendiri setelah kondisi kembali normal.",
             ),
             row("Proses abnormal", 15),
             table(
@@ -658,8 +668,8 @@ def alerts():
                 ),
             ),
             timeseries(
-                "Jumlah alert firing",
-                [target('count(ALERTS{alertstate="firing"}) or vector(0)', legend="Firing")],
+                "Jumlah alert aktif",
+                [target('count(ALERTS{alertstate="firing"}) or vector(0)', legend="Aktif")],
                 12, 16, 12, 8, unit="short", max_value=None,
             ),
         ],
@@ -677,7 +687,7 @@ def main():
 
 def overview_fixed():
     health = table(
-        "Server Health Status",
+        "Status kesehatan server",
         [
             target(f'up{{job=~"node|windows",{S}}}', "A", instant=True, fmt="table"),
             target(CPU, "C", instant=True, fmt="table"),
@@ -690,29 +700,29 @@ def overview_fixed():
                 "server_id": "Server",
                 "application": "Aplikasi",
                 "lokasi": "Lokasi",
-                "instance": "Instance",
-                "Value #A": "UP",
+                "instance": "Alamat",
+                "Value #A": "Status",
                 "Value #C": "CPU %",
                 "Value #B": "RAM %",
                 "Value #D": "Disk %",
             },
-            {"Server": 0, "Aplikasi": 1, "Lokasi": 2, "Instance": 3, "UP": 4, "CPU %": 5, "RAM %": 6, "Disk %": 7},
+            {"Server": 0, "Aplikasi": 1, "Lokasi": 2, "Alamat": 3, "Status": 4, "CPU %": 5, "RAM %": 6, "Disk %": 7},
         ),
-        "UP=1 online. Warning: CPU ≥ 70, RAM ≥ 75, disk ≥ 75. Kritis: CPU > 85, RAM > 90, disk > 85.",
+        "Online berarti server merespons. Tinggi: CPU di atas 85%, RAM di atas 90%, atau disk di atas 85%.",
     )
     return dash(
-        "Data Center Overview",
+        "01 Ringkasan Eksekutif",
         "lrt-server-health",
-        "Halaman utama ruang Data Center: total server, online/offline, warning, rata-rata CPU/RAM, dan kesehatan tiap server.",
+        "Status server, ketersediaan, peringatan, serta rata-rata CPU dan RAM.",
         [
             row("Ringkasan", 0),
             stat("Total Server", 'count(up{job=~"node|windows"}) or vector(0)', 0, 1, 6, 4, "text"),
             stat("Online", 'count(up{job=~"node|windows"} == 1) or vector(0)', 6, 1, 6, 4, "green"),
             stat("Offline", 'count(up{job=~"node|windows"} == 0) or vector(0)', 12, 1, 6, 4, "red"),
-            stat("Warning", WARN, 18, 1, 6, 4, "yellow"),
+            stat("Tinggi", WARN, 18, 1, 6, 4, "yellow"),
             row("Utilisasi", 5),
-            timeseries("CPU Utilization", [target(CPU_AVG, legend="Rata-rata")], 0, 6, 12, 7),
-            timeseries("Memory Utilization", [target(RAM_AVG, legend="Rata-rata")], 12, 6, 12, 7),
+            timeseries("Pemakaian CPU", [target(CPU_AVG, legend="Rata-rata")], 0, 6, 12, 7, description="Rata-rata CPU server yang sedang terpantau."),
+            timeseries("Pemakaian RAM", [target(RAM_AVG, legend="Rata-rata")], 12, 6, 12, 7, description="Rata-rata RAM server yang sedang terpantau."),
             row("Kesehatan server", 13),
             health,
         ],

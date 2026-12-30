@@ -2,7 +2,7 @@
   "annotations": {
     "list": []
   },
-  "description": "Bandwidth, error, drop, dan perkiraan packet loss dari interface server. Hardware fisik menyusul lewat SNMP.",
+  "description": "Bandwidth, packet loss, error interface, SNMP, dan ping.",
   "editable": true,
   "fiscalYearStartMonth": 0,
   "graphTooltip": 1,
@@ -14,7 +14,7 @@
       "includeVars": true,
       "keepTime": true,
       "targetBlank": false,
-      "title": "Overview",
+      "title": "Ringkasan",
       "type": "link",
       "url": "/d/lrt-server-health/data-center-overview"
     },
@@ -24,7 +24,7 @@
       "includeVars": true,
       "keepTime": true,
       "targetBlank": false,
-      "title": "Server Detail",
+      "title": "Detail Server",
       "type": "link",
       "url": "/d/lrt-server-detail/server-detail"
     },
@@ -211,8 +211,8 @@
     },
     {
       "type": "timeseries",
-      "title": "Packet loss (drop masuk)",
-      "description": "Perkiraan dari drop interface. Warning di atas 0%, kritis di atas 2%.",
+      "title": "Packet loss",
+      "description": "Perkiraan kehilangan paket. Waspada di atas 0%, kritis di atas 2%.",
       "datasource": {
         "type": "prometheus",
         "uid": "prometheus"
@@ -273,7 +273,7 @@
     },
     {
       "type": "timeseries",
-      "title": "Error interface",
+      "title": "Error antarmuka",
       "description": "",
       "datasource": {
         "type": "prometheus",
@@ -333,25 +333,9 @@
       "id": 6
     },
     {
-      "type": "text",
-      "title": "Hardware",
-      "gridPos": {
-        "h": 3,
-        "w": 24,
-        "x": 0,
-        "y": 18
-      },
-      "options": {
-        "mode": "markdown",
-        "content": "SNMP exporter sudah aktif di stack. Daftarkan perangkat di `prometheus/targets/snmp.yml` (lihat `snmp.yml.example`). Panel di bawah menampilkan target SNMP yang UP."
-      },
-      "pluginVersion": "11.2.2",
-      "id": 7
-    },
-    {
       "type": "table",
-      "title": "SNMP targets",
-      "description": "1 = UP. Isi targets/snmp.yml lalu reload Prometheus.",
+      "title": "Perangkat SNMP",
+      "description": "Menampilkan perangkat SNMP yang sedang merespons.",
       "datasource": {
         "type": "prometheus",
         "uid": "prometheus"
@@ -360,7 +344,7 @@
         "h": 8,
         "w": 12,
         "x": 0,
-        "y": 21
+        "y": 18
       },
       "targets": [
         {
@@ -387,15 +371,23 @@
             "excludeByName": {
               "Time": true,
               "__name__": true,
-              "job": true
+              "job": true,
+              "host": true,
+              "monitor": true,
+              "datacenter": true,
+              "prometheus": true,
+              "replica": true,
+              "receive": true,
+              "tenant_id": true
             },
             "renameByName": {
-              "Value": "UP",
+              "Value": "Status",
               "instance": "Target",
               "server_id": "Server",
               "application": "Aplikasi",
               "lokasi": "Lokasi"
-            }
+            },
+            "indexByName": {}
           }
         }
       ],
@@ -405,18 +397,54 @@
       "fieldConfig": {
         "defaults": {
           "custom": {
-            "align": "auto"
+            "align": "auto",
+            "filterable": true
           }
         },
-        "overrides": []
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Status"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "0": {
+                        "text": "Offline",
+                        "color": "red",
+                        "index": 0
+                      },
+                      "1": {
+                        "text": "Online",
+                        "color": "green",
+                        "index": 1
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              }
+            ]
+          }
+        ]
       },
       "pluginVersion": "11.2.2",
       "id": 8
     },
     {
       "type": "table",
-      "title": "ICMP ping",
-      "description": "probe_success dari blackbox icmp. Isi targets/icmp.yml.",
+      "title": "Ping ICMP",
+      "description": "Menampilkan target ping yang berhasil atau gagal.",
       "datasource": {
         "type": "prometheus",
         "uid": "prometheus"
@@ -425,7 +453,7 @@
         "h": 8,
         "w": 12,
         "x": 12,
-        "y": 21
+        "y": 18
       },
       "targets": [
         {
@@ -452,13 +480,21 @@
             "excludeByName": {
               "Time": true,
               "__name__": true,
-              "job": true
+              "job": true,
+              "host": true,
+              "monitor": true,
+              "datacenter": true,
+              "prometheus": true,
+              "replica": true,
+              "receive": true,
+              "tenant_id": true
             },
             "renameByName": {
-              "Value": "OK",
+              "Value": "Hasil",
               "instance": "Target",
               "server_id": "Server"
-            }
+            },
+            "indexByName": {}
           }
         }
       ],
@@ -468,10 +504,46 @@
       "fieldConfig": {
         "defaults": {
           "custom": {
-            "align": "auto"
+            "align": "auto",
+            "filterable": true
           }
         },
-        "overrides": []
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Hasil"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "0": {
+                        "text": "Gagal",
+                        "color": "red",
+                        "index": 0
+                      },
+                      "1": {
+                        "text": "Berhasil",
+                        "color": "green",
+                        "index": 1
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              }
+            ]
+          }
+        ]
       },
       "pluginVersion": "11.2.2",
       "id": 9
@@ -489,7 +561,7 @@
     "to": "now"
   },
   "timezone": "Asia/Jakarta",
-  "title": "02 Infrastructure Health",
+  "title": "02 Kesehatan Infrastruktur",
   "uid": "lrt-network",
   "weekStart": "monday",
   "templating": {
@@ -519,7 +591,7 @@
         "allValue": ".*",
         "current": {
           "selected": true,
-          "text": "All",
+          "text": "Semua",
           "value": "$__all"
         }
       }
