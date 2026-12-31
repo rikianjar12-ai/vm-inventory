@@ -7,7 +7,11 @@ const PUBLIC_PATHS = new Set(["/login", "/monitoring"]);
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
-  if (pathname === "/api/health" || pathname === "/api/dc-overview") {
+  if (
+    pathname === "/api/health" ||
+    pathname === "/api/dc-overview" ||
+    pathname === "/api/internal/servers"
+  ) {
     return NextResponse.next();
   }
 
